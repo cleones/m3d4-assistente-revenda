@@ -6,3 +6,8 @@ __pycache__/
 .DS_Store
 .pytest_cache/
 *.zip
+# rodada nova, avaliada na máquina de quem reproduz
+resultados/nova-rodada/
+resultados/colab/nova.jsonl
+resultados/vereditos-nova.jsonl
+parte2/

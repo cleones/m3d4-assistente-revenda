@@ -106,5 +106,7 @@ Acréscimos feitos depois do resultado, para completar o registro. Nenhum muda a
 - **Leitura humana:** a prevista acima não foi feita por uma pessoa. As divergências foram lidas pelo assistente de IA que ajudou a montar o projeto, e outro modelo classificou às cegas os 46 textos de 2C e 4C. Concordou em 43. Nos outros três, marcou crítica com dúvida onde o juiz deu parcial
   (R13 e R38 em 2C, R16 em 4C). Os pares não mudam: 5 × 14, p = 0,064.
 
+- **Scripts de leitura:** `scripts/comparar.py` e `scripts/alucinacoes.py` entraram depois, para refazer a conta em um comando e listar as respostas críticas do original. Usam as mesmas respostas, os mesmos vereditos e a regra acima, e não mudam nenhum número.
+
 Nada acima mudou depois que as respostas saíram. O que foi feito a partir delas é exploração, e está marcado assim: as duas travas de `src/relacao.py` e a conta em `resultados/exploratorio-trava.md`. As perguntas da reservada já foram lidas, então ela não serve mais para escolher entre versões. A próxima decisão pede
 uma suíte nova.

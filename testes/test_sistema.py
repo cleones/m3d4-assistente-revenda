@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from scripts.comparar import decisao, tela
 from scripts.validar_suite import validar
 from src.base import RAIZ, SECAO_ENCAMINHAR, SEM_SECAO, preencher, secoes, texto_da_base, versoes
 from src.bateria import placar, rodar
@@ -346,6 +347,22 @@ class TravasExploratorias(unittest.TestCase):
         p = "Quem perdeu a conta consegue outra onde?"
         f = finalizar(saida("Cobrança", trecho="Quem perdeu a conta baixa outra no portal do assinante", resposta="No portal do assinante."), p, "oficial")
         self.assertEqual(reforcar(f, p, "oficial"), f)
+
+
+class ComparacaoPrincipal(unittest.TestCase):
+    """scripts/comparar.py: a regra de docs/pre-registro.md e a conta publicada."""
+
+    def test_regra_de_decisao(self):
+        self.assertIn("mais respostas críticas", decisao(0, 1, 0, 20, 0.001))
+        self.assertIn("fine-tuning compensa", decisao(1, 0, 4, 14, mcnemar_exato(4, 14)))
+        self.assertIn("indício", decisao(1, 0, 5, 14, mcnemar_exato(5, 14)))
+        self.assertEqual("não compensa", decisao(1, 1, 5, 8, mcnemar_exato(5, 8)))
+        self.assertEqual("não compensa", decisao(1, 1, 14, 2, mcnemar_exato(14, 2)))
+
+    def test_conta_publicada(self):
+        t = tela("reservada")
+        self.assertIn("p = 0,064", t)
+        self.assertIn("indício, e não prova", t)
 
 
 if __name__ == "__main__":
