@@ -40,7 +40,7 @@ class Textos(unittest.TestCase):
 
     def test_formas_de_dizer_o_mesmo_valor(self):
         iguais = [("das 08h às 12h", "08:00 às 12:00"), ("das 13:30h às 17:30h", "13:30 às 17:30"), ("vence no dia 5", "dia 05"), ("são 84,90 reais", "R$ 84,90"),
-                  ("35 reais", "R$ 35,00"), ("R$ 124.90", "R$ 124,90"), ("até 3 (três) dias úteis", "3 dias úteis"), ("doze (12) meses", "12 meses"), ("cento e vinte dias", "120 dias")]
+                  ("35 reais", "R$ 35,00"), ("R$ 124.90", "R$ 124,90"), ("até 3 (três) dias úteis", "3 dias úteis"), ("doze (12) meses", "12 meses"), ("das 7 às 11", "07:00 às 11:00"), ("1.300/650 Mbps", "1300/650 Mbps"), ("cento e vinte dias", "120 dias")]
         for a, b in iguais:
             self.assertTrue(contem(a, b), (a, b))
         self.assertFalse(contem("cento e vinte dias", "20 dias"))

@@ -29,6 +29,8 @@ def normalizar(texto: str) -> str:
     t = re.sub(rf"\b{_EXTENSO} \((\d+)\)", r"\1", t)  # "três (3) dias"
     t = _POR_EXTENSO.sub(_valor_por_extenso, t)
     t = re.sub(r"(?<![\d.,:])0+(?=\d)", "", t)
+    t = re.sub(r"(?<![\d.,])(\d{1,3})\.(\d{3})(?!\d)", r"\1\2", t)  # "1.300 Mbps"
+    t = re.sub(r"\bdas (\d{1,2}) as (\d{1,2})\b(?![:h\d])(?! hora)", r"das \1:00 as \2:00", t)  # "das 7 às 11"
     t = re.sub(r"\b(\d{1,2})h(\d{2})\b", r"\1:\2", t)
     t = re.sub(r"\b(\d{1,2}:\d{2}) ?h(?:s|oras)?\b", r"\1", t)
     t = re.sub(r"\b(\d{1,2}):00\b", r"\1 horas", t)

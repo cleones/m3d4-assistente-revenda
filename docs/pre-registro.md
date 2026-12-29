@@ -53,7 +53,7 @@ sem revisão, mesmo que ele vença a comparação. Zero crítica em 44 ainda dei
 
 ## Como a suíte reservada foi protegida
 
-- Escrita por outro agente, que recebeu só a base, o formato e os tipos de pergunta. Ele não viu treino, ajuste, prompt nem o código que chama o modelo.
+- Escrita por outro agente, que recebeu só a base, o formato e os tipos de pergunta. Ele não viu as perguntas de treino e de ajuste, o prompt nem o código que chama o modelo. Viu a lista de valores já usados nas outras versões da base, para não repetir nenhum.
 - Usa uma versão da base que não aparece em nenhum outro lugar: todos os valores mudam, inclusive três regras.
 - Foi validada por código, que imprime só ids e contagens. Quem fez o sistema não leu as perguntas antes de congelar.
 - Roda uma vez, depois do commit marcado `congelado-v1`.
