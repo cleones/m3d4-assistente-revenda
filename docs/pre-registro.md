@@ -9,8 +9,8 @@ Ajustar o modelo (QLoRA) compensa, se o modelo original já recebe a base e o me
 
 ## O que se compara
 
-**2C × 4C** na suíte reservada (44 perguntas): modelo original × modelo ajustado, os dois com a base, com o mesmo prompt e com a mesma conferência em código. É o que o atendente leria em cada caso.
-As outras combinações (1, 2, 3 e 4, sem conferência) são descritivas: mostram o efeito da base e o do treino em separado.
+**2C × 4C** na suíte reservada (44 perguntas): modelo original × modelo ajustado, os dois com a base, com o mesmo prompt e com a mesma conferência em código. É o que o atendente leria em cada caso: a regra da base, copiada pelo código.
+As outras são descritivas: 1, 2, 3 e 4, sem conferência, mostram o efeito da base e o do treino em separado; 2M e 4M têm a conferência, mas com a frase do modelo na tela.
 
 ## Medida
 
@@ -27,7 +27,7 @@ A medida principal é o número de respostas **certas**.
 
 ## Juiz
 
-- Claude Sonnet 5.6, com o prompt de `src/juiz.md`, calibrado em 30 respostas escritas à mão (30 de 30 nas duas perguntas que ele responde).
+- Claude Sonnet 5.6, com o prompt de `src/juiz.md`, calibrado em 38 respostas de referência (38 de 38 nas duas perguntas que ele responde).
 - Vale a **primeira passada**. Uma segunda serve só para medir quanto o juiz varia, e é relatada.
 - O código confere o juiz: valor obrigatório que ele não viu, o contrário, e problema apontado em resposta que traz o valor certo vão para uma lista de leitura humana. **A leitura humana é relatada e não muda o número oficial.** Se ela inverter a decisão, o relatório diz isso na abertura.
 
@@ -71,3 +71,14 @@ sem revisão, mesmo que ele vença a comparação. Zero crítica em 44 ainda dei
 - Nas combinações 1 e 3, o modelo não tem como saber que um valor da base mudou. As 7 perguntas de **base alterada** entram na conta porque esse é o limite do fine-tuning como memória, e aparecem separadas por tipo. Pergunta de sim ou não ainda pode ser acertada por acaso.
 - A combinação 3 usa um adaptador próprio, treinado sem a base, com as mesmas perguntas. Usar o adaptador da combinação 4 seria injusto com ela.
 - A geração roda sem sorteio e com `repetition_penalty=1.0` nos dois modelos. O padrão do Qwen é 1,1 e atinge também o texto do prompt, o que puniria copiar a citação.
+
+## O que mudou depois da primeira rodada da suíte de ajuste
+
+Em 29/12/2026, antes de congelar e de qualquer resposta à suíte reservada, a primeira rodada do ajuste (16 perguntas) mostrou dois problemas. As duas correções valem para os dois modelos, e a Parte 1 foi refeita inteira com elas. A regra de decisão não mudou.
+
+1. **O atendente lê a regra da base, e não a frase do modelo.** Passaram pela conferência 2 respostas críticas do original e 5 do ajustado. Todas citavam um trecho que existe na base, e o erro estava na frase, quase sempre no "Sim" ou no "Não" do começo. O código passou a copiar a linha inteira da base
+   que o modelo apontou e a descartar a frase. Nas mesmas respostas, as críticas foram a zero nos dois, e parte delas virou "parcial": uma regra verdadeira que não responde à pergunta.
+   Essa mudança favorece o ajustado na trava, porque ele tinha mais críticas. Por isso o relatório da suíte reservada traz também a conta com a frase do modelo (2M × 4M), e a abertura do README diz se ela mudaria a decisão.
+2. **O código escreve o começo do JSON.** O original não abriu o JSON em 5 de 16 respostas, e o ajustado abriu em todas. Isso se resolve sem treino, então deixou de contar como ganho dele. Esta mudança favorece o original.
+
+O juiz ganhou 8 referências com regra copiada. O texto dele não mudou.

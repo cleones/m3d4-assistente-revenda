@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 
 from .metricas import acerto_por_codigo
-from .prompt import mensagens
+from .prompt import INICIO, mensagens
 from .saida import finalizar
 
 
@@ -23,7 +23,7 @@ def rodar(itens: list[dict], combinacao: str, gerar, prompt: str, com_base: bool
     saida = []
     for item in itens:
         msgs = mensagens(item["pergunta"], prompt, item["base"], com_base)
-        chave = f"{combinacao}|{adaptador}|{item['id']}|{hashlib.sha256(json.dumps(msgs).encode()).hexdigest()[:8]}"
+        chave = f"{combinacao}|{adaptador}|{item['id']}|{hashlib.sha256(json.dumps([msgs, INICIO]).encode()).hexdigest()[:8]}"
         if chave not in feitas:
             feitas[chave] = {"chave": chave, "combinacao": combinacao, "adaptador": adaptador, "prompt": prompt, "com_base": com_base, "id": item["id"], **gerar(msgs)}
             with arquivo.open("a", encoding="utf-8") as f:

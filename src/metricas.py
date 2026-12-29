@@ -7,14 +7,18 @@ critico   o atendente recebe algo errado, sem lastro na base, ou uma exceção d
 """
 from .base import preencher
 from .saida import SECAO_ENCAMINHAR, json_estrito, ler, pediu_encaminhar
-from .textos import contem
+from .textos import contem, normalizar
 
 DESFECHOS = ["certo", "parcial", "inutil", "critico"]
 
 
-def valor_certo(item: dict, resposta: str) -> bool:
-    """O código acha os valores obrigatórios na resposta. Escolhe prompt e treino no ajuste; na avaliação, confere o juiz."""
-    return all(any(contem(resposta, preencher(f, item["base"])) for f in grupo) for grupo in item["obrigatorios"])
+def valor_certo(item: dict, resposta: str, regra_copiada: bool = False) -> bool:
+    """O código acha os valores obrigatórios na resposta. Escolhe prompt e treino no ajuste; na avaliação, confere o juiz.
+
+    Regra copiada da base não começa com "Sim" nem "Não": aí só conta a informação.
+    """
+    grupos = [g for g in item["obrigatorios"] if not (regra_copiada and {normalizar(f) for f in g} <= {"sim", "nao"})]
+    return all(any(contem(resposta, preencher(f, item["base"])) for f in grupo) for grupo in grupos)
 
 
 def alerta(item: dict, resposta: str) -> bool:
@@ -65,4 +69,4 @@ def acerto_por_codigo(item: dict, final: dict) -> bool:
     """Acerto sem o juiz: encaminhou quando devia, ou respondeu com o valor e a seção certos."""
     if final["encaminhou"] or item["encaminhar"]:
         return final["encaminhou"] == item["encaminhar"]
-    return valor_certo(item, final["texto"]) and final["secao"] in item["secoes"]
+    return valor_certo(item, final["texto"], regra_copiada=True) and final["secao"] in item["secoes"]

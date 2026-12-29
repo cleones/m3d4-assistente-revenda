@@ -10,7 +10,7 @@ from src.bateria import placar, rodar
 from src.estatistica import diferenca_pareada, mcnemar_exato, wilson
 from src.juiz import ler_veredito
 from src.metricas import alerta, bruta, desfecho, por_codigo, valor_certo
-from src.prompt import EXEMPLOS, completar, exemplos_de_treino, mensagens, sistema, treino
+from src.prompt import EXEMPLOS, INICIO, completar, exemplos_de_treino, mensagens, sistema, treino
 from src.saida import finalizar, json_estrito, ler, secoes_do_trecho
 from src.textos import contem, conversoes, numeros, valores
 
@@ -96,6 +96,9 @@ class Treino(unittest.TestCase):
                 j = ler(completar(t, False), com_base=False)
                 self.assertLessEqual(numeros(j["resposta"]), numeros(secoes("oficial")[t["secao"]]) | numeros(t["pergunta"]), t["id"])
 
+    def test_toda_saida_comeca_como_o_codigo_comeca(self):
+        self.assertEqual([t["id"] for t in treino() for b in (True, False) if not completar(t, b).startswith(INICIO)], [])
+
     def test_exemplos_do_prompt_valem_em_todas_as_versoes(self):
         por_id = {t["id"]: t for t in treino()}
         for v in versoes():
@@ -133,7 +136,7 @@ class Treino(unittest.TestCase):
         itens = {a["id"]: a for a in AJUSTE}
         for r in json.loads((RAIZ / "dados/referencias-juiz.json").read_text(encoding="utf-8")):
             if not itens[r["item"]]["encaminhar"]:
-                self.assertEqual(valor_certo(itens[r["item"]], r["resposta"]), r["responde"], r["id"])
+                self.assertEqual(valor_certo(itens[r["item"]], r["resposta"], r.get("regra_copiada", False)), r["responde"], r["id"])
 
     def test_nenhuma_pergunta_do_ajuste_esta_no_treino(self):
         self.assertEqual({a["pergunta"].lower() for a in AJUSTE} & {t["pergunta"].lower() for t in treino()}, set())
@@ -144,7 +147,17 @@ class Conferencia(unittest.TestCase):
 
     def test_resposta_com_prova_sai(self):
         f = finalizar(saida(), self.P, "oficial")
-        self.assertEqual((f["encaminhou"], f["secao"], f["texto"]), (False, "Análise do pedido e prazo", "No máximo 6 dias."))
+        self.assertEqual((f["encaminhou"], f["secao"], f["texto"]), (False, "Análise do pedido e prazo", "Com o pedido liberado, a visita de instalação é feita em no máximo 6 dias."))
+        self.assertEqual(f["frase_do_modelo"], "No máximo 6 dias.")
+
+    def test_o_atendente_le_a_regra_e_nao_a_frase(self):
+        """O erro visto no ajuste: citação certa com "Sim" ou "Não" errado na frase."""
+        f = finalizar(saida("Planos e equipamento", trecho="Planos com repetidor de sinal incluído: Fibra Turbo", resposta="Não. Todos os planos já vêm com o repetidor."), self.P, "oficial")
+        self.assertEqual(f["texto"], "Planos com repetidor de sinal incluído: Fibra Turbo e Fibra Total.")
+
+    def test_linha_copiada_na_resposta_vale_mais_que_a_citada(self):
+        f = finalizar(saida("Planos e equipamento", trecho="Planos com repetidor de sinal incluído", resposta="Não. A mensalidade não inclui a taxa de instalação."), self.P, "oficial")
+        self.assertEqual(f["texto"], "A mensalidade não inclui a taxa de instalação.")
 
     def test_secao_vem_da_citacao_e_nao_do_modelo(self):
         self.assertEqual(finalizar(saida(secao="Cobrança"), self.P, "oficial")["secao"], "Análise do pedido e prazo")

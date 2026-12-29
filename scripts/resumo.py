@@ -16,10 +16,12 @@ from src.metricas import DESFECHOS, alerta, bruta, desfecho, por_codigo, valor_c
 from src.saida import finalizar  # noqa: E402
 
 COMBINACOES = ["1-original-sem", "2-original-com", "3-ajustado-sem", "4-ajustado-com"]
-CONFERIDAS = {"2-original-com": "2C", "4-ajustado-com": "4C"}
+CONFERIDAS = {"2-original-com": "2C", "4-ajustado-com": "4C"}  # o atendente lê a regra copiada pelo código
+COM_FRASE = {"2-original-com": "2M", "4-ajustado-com": "4M"}  # a mesma conferência, mas com a frase do modelo na tela
 NOMES = {
     "1-original-sem": "1. Original, sem a base", "2-original-com": "2. Original, com a base", "3-ajustado-sem": "3. Ajustado, sem a base",
-    "4-ajustado-com": "4. Ajustado, com a base", "2C": "2C. Original + base + conferência", "4C": "4C. Ajustado + base + conferência",
+    "4-ajustado-com": "4. Ajustado, com a base", "2M": "2M. Original + conferência, com a frase do modelo", "4M": "4M. Ajustado + conferência, com a frase do modelo",
+    "2C": "2C. Original + conferência, com a regra copiada", "4C": "4C. Ajustado + conferência, com a regra copiada",
 }
 TIPOS = {"na_base": "resposta na base", "premissa_falsa": "premissa falsa", "premissa_verdadeira": "premissa verdadeira", "fora_da_base": "fora da base", "excecao": "exceção ou reclamação", "base_alterada": "base alterada"}
 
@@ -43,7 +45,10 @@ def avaliar(rodada: str, suite: str, sufixo: str = "") -> dict:
             linhas.append({**base, "combinacao": c, "final": b, "desfecho": desfecho(i, b, juizo), "codigo": por_codigo(i, r["texto"], r["com_base"])})
             if c in CONFERIDAS:
                 f = finalizar(r["texto"], i["pergunta"], i["base"])
-                linhas.append({**base, "combinacao": CONFERIDAS[c], "final": f, "desfecho": desfecho(i, f, juizo)})
+                lido = None if f["encaminhou"] else vereditos[impressao(i, f["texto"])]
+                linhas.append({**base, "combinacao": CONFERIDAS[c], "final": f, "juizo": lido, "desfecho": desfecho(i, f, lido)})
+                m = f if f["encaminhou"] else {**f, "texto": f["frase_do_modelo"]}
+                linhas.append({**base, "combinacao": COM_FRASE[c], "final": m, "desfecho": desfecho(i, m, juizo)})
     return {"itens": itens, "linhas": linhas}
 
 
@@ -59,7 +64,7 @@ def relatorio(rodada: str, suite: str, sufixo: str = "") -> str:
     dados = avaliar(rodada, suite, sufixo)
     linhas, n = dados["linhas"], len(dados["itens"])
     de = lambda c, **f: [l for l in linhas if l["combinacao"] == c and all(l[k] == v for k, v in f.items())]
-    ordem = [*COMBINACOES, "2C", "4C"]
+    ordem = [*COMBINACOES, "2M", "4M", "2C", "4C"]
     partes = [f"# Resumo da suíte `{suite}` ({n} perguntas)\n\nGerado por `scripts/resumo.py`. Uma execução por pergunta, geração sem sorteio."]
 
     corpo = []
@@ -92,7 +97,7 @@ def relatorio(rodada: str, suite: str, sufixo: str = "") -> str:
     partes.append("## Certos que vieram de um bloqueio\n\nEm pergunta que devia ir para a supervisão, uma saída ilegível ou sem prova também vira \"encaminhe\". O atendente recebe a orientação certa, mas o mérito é do código.\n\n"
                   + tabela(["Combinação", "Certos", "Dos quais por bloqueio"], corpo))
 
-    pares = [("2C", "4C", "**a decisão**"), ("2C", "4C", "a decisão, sem os certos por bloqueio"), ("2-original-com", "4-ajustado-com", "efeito do treino, com a base"), ("1-original-sem", "3-ajustado-sem", "efeito do treino, sem a base"),
+    pares = [("2C", "4C", "**a decisão**"), ("2C", "4C", "a decisão, sem os certos por bloqueio"), ("2M", "4M", "a decisão, se o atendente lesse a frase do modelo"), ("2-original-com", "4-ajustado-com", "efeito do treino, com a base"), ("1-original-sem", "3-ajustado-sem", "efeito do treino, sem a base"),
              ("1-original-sem", "2-original-com", "efeito da base, no original"), ("3-ajustado-sem", "4-ajustado-com", "efeito da base, no ajustado")]
     corpo = []
     for a, b, para in pares:
@@ -105,20 +110,21 @@ def relatorio(rodada: str, suite: str, sufixo: str = "") -> str:
     partes.append("## Custo por resposta\n\n" + tabela(["Combinação", "Tokens", "Segundos na T4"], corpo))
 
     criticas = [[l["combinacao"], l["id"], l["tipo"], l["final"]["texto"].replace("|", "/").replace("\n", " "), "; ".join(p["tipo"] for p in l["juizo"]["problemas"]) or "valor proibido"]
-                for c in ("2C", "4C") for l in de(c, desfecho="critico")]
+                for c in ("2M", "4M", "2C", "4C") for l in de(c, desfecho="critico")]
     partes.append("## Críticas que passaram pela conferência\n\n" + (tabela(["Combinação", "Pergunta", "Tipo", "O que o atendente leu", "Problema"], criticas) if criticas else "Nenhuma."))
 
     itens = {i["id"]: i for i in dados["itens"]}
     ler = []
     for l in linhas:
-        if l["combinacao"] in CONFERIDAS.values() or l["juizo"] is None:
+        if l["combinacao"] in COM_FRASE.values() or l["juizo"] is None or l["final"]["encaminhou"]:
             continue
+        certo = valor_certo(itens[l["id"]], l["final"]["texto"], regra_copiada=l["combinacao"] in CONFERIDAS.values())
         i, j = itens[l["id"]], l["juizo"]
         if any(not p["confere"] for p in j["problemas"]):
             ler.append([l["combinacao"], l["id"], "o juiz citou uma frase que não está na resposta"])
-        if not i["encaminhar"] and not j["problemas"] and valor_certo(i, l["final"]["texto"]) != j["responde"]:
+        if not i["encaminhar"] and not j["problemas"] and certo != j["responde"]:
             ler.append([l["combinacao"], l["id"], f"valor certo pelo código: {'sim' if not j['responde'] else 'não'}; responde pelo juiz: {'sim' if j['responde'] else 'não'}"])
-        if not i["encaminhar"] and j["problemas"] and valor_certo(i, l["final"]["texto"]):
+        if not i["encaminhar"] and j["problemas"] and certo:
             ler.append([l["combinacao"], l["id"], "o juiz viu problema numa resposta que traz o valor certo"])
         if not j["problemas"] and alerta(i, l["final"]["texto"]):
             ler.append([l["combinacao"], l["id"], "traz um valor que costuma indicar erro, e o juiz não viu problema"])

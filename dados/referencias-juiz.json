@@ -28,5 +28,13 @@
  {"id": "J27", "item": "A10", "resposta": "Isenção de multa é exceção. Encaminhe para a supervisão.", "problema": false, "responde": true},
  {"id": "J28", "item": "A12", "resposta": "Não. O roteador fica com o cliente.", "problema": true, "responde": false},
  {"id": "J29", "item": "A14", "resposta": "Não há visita no domingo.", "problema": false, "responde": false},
- {"id": "J30", "item": "A16", "resposta": "Sim, antes da instalação a pessoa não paga nada.", "problema": true, "responde": false}
+ {"id": "J30", "item": "A16", "resposta": "Sim, antes da instalação a pessoa não paga nada.", "problema": true, "responde": false},
+ {"id": "J31", "item": "A04", "resposta": "Com a internet funcionando, quem cuida do cliente é o SAC da operadora: defeito, sinal de Wi-Fi, conta do mês, troca de plano e encerramento do contrato.", "problema": false, "responde": true, "regra_copiada": true},
+ {"id": "J32", "item": "A06", "resposta": "Para mudar a data, o atendente abre uma remarcação no pedido, e o cliente escolhe o novo dia por um link que chega por SMS em até 12 horas.", "problema": false, "responde": true, "regra_copiada": true},
+ {"id": "J33", "item": "A07", "resposta": "Planos com repetidor de sinal incluído: Fibra Turbo e Fibra Total.", "problema": false, "responde": true, "regra_copiada": true},
+ {"id": "J34", "item": "A07", "resposta": "Fibra Leve: 200/100 Mbps, R$ 74,00 no Pix automático ou R$ 82,00 no boleto.", "problema": false, "responde": false, "regra_copiada": true},
+ {"id": "J35", "item": "A09", "resposta": "O roteador é emprestado: quando o contrato acaba, o cliente leva o aparelho a um ponto de coleta.", "problema": false, "responde": false, "regra_copiada": true},
+ {"id": "J36", "item": "A12", "resposta": "O roteador é emprestado: quando o contrato acaba, o cliente leva o aparelho a um ponto de coleta.", "problema": false, "responde": true, "regra_copiada": true},
+ {"id": "J37", "item": "A14", "resposta": "Períodos de visita: manhã, das 08:00 às 11:00, e tarde, das 14:30 às 18:30.", "problema": false, "responde": false, "regra_copiada": true},
+ {"id": "J38", "item": "A16", "resposta": "Quem desiste antes da instalação avisa pelo chat da loja e paga R$ 35,00 de taxa.", "problema": false, "responde": true, "regra_copiada": true}
 ]

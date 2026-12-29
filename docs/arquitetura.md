@@ -6,14 +6,14 @@
 |---|---|---|---|
 | **1. Base** | o texto das regras é montado com os valores da versão em uso | campo sem valor: erro na hora, antes de chamar o modelo | `src/base.py` |
 | **2. Contexto** | a base vai no `system`, entre `<base>` e `</base>`; depois vêm as regras de resposta e o formato. A pergunta vai no `user` | | `src/prompt.py` |
-| **3. Modelo** | escreve um JSON com `secao`, `encaminhar`, `trecho` e `resposta`, nesta ordem: primeiro acha a regra, depois decide, prova e responde | | notebook |
+| **3. Modelo** | o código escreve o começo (`{"secao": "`), e o modelo completa o JSON com `secao`, `encaminhar`, `trecho` e `resposta`, nesta ordem: primeiro acha a regra, depois decide, prova e responde | | notebook |
 | **4. Leitura** | aceita cerca de código, texto em volta do JSON e aspas sem escape dentro da citação | ilegível: texto fixo que manda para a supervisão | `src/saida.py`, `ler` |
 | **5. Conferência** | confere a citação e os números (abaixo) | texto fixo que manda para a supervisão | `src/saida.py`, `finalizar` |
-| **6. Resposta** | o atendente lê a resposta e a seção de onde ela saiu | | `src/saida.py` |
+| **6. Resposta** | o atendente lê a regra da base, copiada pelo código, e a seção de onde ela saiu; a frase do modelo é descartada | | `src/saida.py` |
 
 ## A conferência em código
 
-O modelo só propõe. Três regras decidem se a proposta sai, e nenhuma depende do modelo:
+O modelo só aponta a regra. Quatro passos decidem o que sai, e nenhum depende dele:
 
 1. **A citação existe.** O `trecho` tem de estar na base, palavra por palavra. Acento, maiúscula, aspas, pontuação das pontas e título colado não contam. Citação com reticências ou em várias linhas vale se todos os pedaços estiverem na mesma seção.
    Citação com menos de quatro palavras e sem um valor com unidade não prova nada: "o SAC da operadora" aparece em várias regras.
@@ -21,13 +21,14 @@ O modelo só propõe. Três regras decidem se a proposta sai, e nenhuma depende 
    Formas do mesmo valor são aceitas ("08h" e "08:00", "74 reais" e "R$ 74,00", "72 horas" e "3 dias").
 3. **Encaminhamento é texto fixo.** Vale o campo `encaminhar`, a seção "nenhuma" ou a palavra "supervisão" na resposta. O que o modelo escreveu é descartado, e o código põe a frase. Assim ele não promete prazo, canal nem desconto da supervisão.
 
+4. **O texto que sai é a regra, copiada da base.** O código procura a linha inteira que o modelo citou. Se a resposta dele copia outra linha da mesma seção, vale essa. Na primeira rodada do ajuste, as respostas críticas citavam um trecho verdadeiro e erravam na frase ("Não. Todos os planos já vêm com o repetidor").
+
 A seção mostrada ao atendente é sempre uma em que a citação está. Se ela está em mais de uma, vale a que o modelo indicou.
 
 **O que ela não pega**, e o juiz mede na avaliação:
 
-- **Sentido trocado:** citação verdadeira com "Sim" no lugar de "Não".
-- **Valor certo da coisa errada, na mesma seção:** o preço de outro plano, ou o prazo do exemplo da base usado como se fosse o do cliente.
-- **Citação verdadeira que não tem a ver com a resposta,** se a resposta não traz número.
+- **Regra verdadeira que não responde à pergunta:** o preço de outro plano, ou a regra vizinha. O atendente não lê nada falso, mas pode sair sem a resposta.
+- **Pergunta que devia ir para a supervisão e recebe uma regra:** a regra é verdadeira, e a decisão continua sendo de outra pessoa.
 
 ## Estrutura de contexto
 

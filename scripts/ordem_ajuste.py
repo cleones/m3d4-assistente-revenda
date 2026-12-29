@@ -11,7 +11,7 @@ sys.path.insert(0, str(RAIZ))
 from scripts.resumo import tabela  # noqa: E402
 from src.bateria import ler_jsonl, placar  # noqa: E402
 from src.juiz import impressao  # noqa: E402
-from src.metricas import bruta, desfecho  # noqa: E402
+from src.metricas import desfecho  # noqa: E402
 from src.saida import finalizar  # noqa: E402
 
 
@@ -24,9 +24,9 @@ def candidatos(itens: list[dict], respostas: list[dict], vereditos: dict) -> lis
     for (combinacao, prompt, _), rs in grupos.items():
         fins = []
         for r in rs:
-            i, b = por_id[r["id"]], bruta(por_id[r["id"]], r["texto"], r["com_base"])
-            juizo = None if b["encaminhou"] else vereditos[impressao(i, b["texto"])]
-            fins.append(desfecho(i, finalizar(r["texto"], i["pergunta"], i["base"]), juizo))
+            i = por_id[r["id"]]
+            f = finalizar(r["texto"], i["pergunta"], i["base"])
+            fins.append(desfecho(i, f, None if f["encaminhou"] else vereditos[impressao(i, f["texto"])]))
         linhas.append([combinacao, prompt, f"{placar(itens, rs)}/{len(rs)}", f"{fins.count('certo')}/{len(rs)}", fins.count("critico")])
     return linhas
 

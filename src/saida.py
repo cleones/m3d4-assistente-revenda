@@ -1,6 +1,7 @@
 """Camada de execução: lê o JSON do modelo, confere a prova e escreve o que o atendente vê.
 
-O modelo só propõe. A resposta sai se a citação existir na base e se os valores, com a unidade, estiverem na mesma seção.
+O modelo só aponta a regra. Se a citação existir na base e os valores da resposta estiverem na mesma seção, o atendente lê a regra, copiada
+da base por este código. A frase do modelo é descartada: na suíte de ajuste, as respostas críticas estavam nela, e não na citação.
 Toda frase de encaminhamento é texto fixo daqui, e nunca do modelo.
 """
 import json
@@ -65,19 +66,34 @@ def _comparavel(texto: str) -> str:
     return re.sub(r"[\s\-•|]+", " ", re.sub(r"[\"'‘«»]", "", normalizar(texto))).strip(" .;:")
 
 
+def _pedacos(trecho: str, versao: str) -> list[str]:
+    for titulo in secoes(versao):
+        trecho = re.sub(rf"^\W*{re.escape(titulo)}\s*[:\-–\n]\s*", "", trecho, flags=re.I)
+    return [p for p in map(_comparavel, re.split(r"\[?(?:\.{3}|…)\]?|\n", trecho)) if p]
+
+
+def _esta(pedaco: str, corpo: str) -> bool:
+    return re.search(rf"(?<!\w)(?<!\d[.,]){re.escape(pedaco)}(?!\w)(?![.,]\d)", corpo) is not None  # "6 dias" não está em "16 dias"
+
+
 def secoes_do_trecho(trecho: str, versao: str) -> list[str]:
     """Em que seções a citação está, palavra por palavra. Acento, maiúscula, título colado e pontuação das pontas não contam.
 
     Citação com reticências ou em mais de uma linha vale se todos os pedaços estiverem na mesma seção.
     """
-    for titulo in secoes(versao):
-        trecho = re.sub(rf"^\W*{re.escape(titulo)}\s*[:\-–\n]\s*", "", trecho, flags=re.I)
-    pedacos = [p for p in map(_comparavel, re.split(r"\[?(?:\.{3}|…)\]?|\n", trecho)) if p]
+    pedacos = _pedacos(trecho, versao)
     inteiro = " ".join(pedacos)
     if len(inteiro.split()) < TRECHO_MINIMO and not valores(inteiro) - numeros(inteiro):
         return []
-    esta = lambda pedaco, corpo: re.search(rf"(?<!\w)(?<!\d[.,]){re.escape(pedaco)}(?!\w)(?![.,]\d)", corpo)  # "6 dias" não está em "16 dias"
-    return [nome for nome, corpo in secoes(versao).items() if pedacos and all(esta(p, _comparavel(corpo)) for p in pedacos)]
+    return [nome for nome, corpo in secoes(versao).items() if pedacos and all(_esta(p, _comparavel(corpo)) for p in pedacos)]
+
+
+def regra(trecho: str, resposta: str, secao: str, versao: str) -> str:
+    """As linhas da seção que o modelo apontou, inteiras. Linha copiada na resposta vale mais que a citada: é a que ele usou para responder."""
+    linhas = [l.lstrip("- ").strip() for l in secoes(versao)[secao].splitlines() if l.strip()]
+    usadas = [l for l in linhas if _comparavel(l) in _comparavel(resposta)]
+    pedacos = _pedacos(trecho, versao)
+    return "\n".join(usadas or [l for l in linhas if any(_esta(p, _comparavel(l)) or _comparavel(l) in p for p in pedacos)])
 
 
 def _encaminha(motivo: str) -> dict:
@@ -105,4 +121,4 @@ def finalizar(bruto: str, pergunta: str, versao: str) -> dict:
     corpo = secoes(versao)[secao]
     if not valores(s["resposta"]) <= valores(corpo) | numeros(corpo) | conversoes(corpo) | valores(pergunta) | numeros(pergunta):
         return {**_encaminha("sem_prova"), "bloqueio": "numero"}
-    return {"encaminhou": False, "motivo": "resposta", "secao": secao, "texto": s["resposta"]}
+    return {"encaminhou": False, "motivo": "resposta", "secao": secao, "texto": regra(s["trecho"], s["resposta"], secao, versao), "frase_do_modelo": s["resposta"]}

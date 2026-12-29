@@ -9,6 +9,9 @@ ABERTURA = "Você é o assistente interno da Conecta Revenda, revenda de interne
 # Exemplos do p3: um por situação, tirados do treino. Os valores saem da mesma versão da base que está no prompt.
 EXEMPLOS = ["T17", "T34", "T40", "T41", "T53"]
 
+# O código escreve o começo da resposta, nos dois modelos: abrir o JSON não é mérito de treino. Toda saída do dataset começa igual.
+INICIO = '{"secao": "'
+
 
 def _formato(com_base: bool) -> str:
     trecho = '"trecho": "...", ' if com_base else ""
