@@ -84,3 +84,14 @@ Em 29/12/2026, antes de congelar e de qualquer resposta à suíte reservada, a p
 2. **O código escreve o começo do JSON.** O original não abriu o JSON em 5 de 16 respostas, e o ajustado abriu em todas. Isso se resolve sem treino, então deixou de contar como ganho dele. Esta mudança favorece o original.
 
 O juiz ganhou 8 referências com regra copiada. O texto dele não mudou.
+
+## O que foi congelado
+
+A Parte 1 rodou de novo em 29/12/2026 com as duas mudanças. As regras escritas acima escolheram:
+
+- **Prompt:** p3 (7, 8 e 9 acertos em 16 para p1, p2 e p3).
+- **Treino:** 3 épocas (12 acertos, contra 10 com 6 épocas).
+- **Adaptadores:** os de `resultados/colab/adaptadores.sha256`.
+
+Os erros que sobraram no ajuste são de escolha da regra: a pergunta sobre visita no sábado recebeu os horários, e não os dias. Nenhuma correção foi feita para eles, porque seria acertar o sistema para 16 perguntas já vistas.
+A etiqueta `congelado-v1` marca este ponto. A suíte reservada entra no repositório só no commit seguinte.

@@ -1,0 +1,13 @@
+{
+ "prompt": "p3",
+ "placar_prompts": {
+  "p1": 7,
+  "p2": 8,
+  "p3": 9
+ },
+ "treino": "com-3ep",
+ "placar_treinos": {
+  "com-3ep": 12,
+  "com-6ep": 10
+ }
+}
