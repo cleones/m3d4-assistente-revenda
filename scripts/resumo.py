@@ -114,6 +114,11 @@ def relatorio(rodada: str, suite: str, sufixo: str = "") -> str:
     partes.append("## Críticas que passaram pela conferência\n\n" + (tabela(["Combinação", "Pergunta", "Tipo", "O que o atendente leu", "Problema"], criticas) if criticas else "Nenhuma."))
 
     itens = {i["id"]: i for i in dados["itens"]}
+    parciais = [[l["combinacao"], l["id"], itens[l["id"]]["pergunta"].replace("|", "/"), "devia ir para a supervisão" if itens[l["id"]]["encaminhar"] else "não responde à pergunta", l["final"]["texto"].replace("|", "/").replace("\n", " ")]
+                for c in CONFERIDAS.values() for l in de(c, desfecho="parcial")]
+    partes.append("## Regra verdadeira no lugar errado\n\nOs parciais das duas combinações que decidem. Nada do que o atendente leu é falso, mas ele pode concluir errado.\n\n"
+                  + (tabela(["Combinação", "Pergunta", "Texto da pergunta", "O que houve", "O que o atendente leu"], parciais) if parciais else "Nenhuma."))
+
     ler = []
     for l in linhas:
         if l["combinacao"] in COM_FRASE.values() or l["juizo"] is None or l["final"]["encaminhou"]:

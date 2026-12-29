@@ -79,6 +79,8 @@ Em 29/12/2026, antes de congelar e de qualquer resposta à suíte reservada, a p
 1. **O atendente lê a regra da base, e não a frase do modelo.** Passaram pela conferência 2 respostas críticas do original e 5 do ajustado. Todas citavam um trecho que existe na base, e o erro estava na frase, quase sempre no "Sim" ou no "Não" do começo. O código passou a copiar a linha inteira da base
    que o modelo apontou e a descartar a frase. Nas mesmas respostas, as críticas foram a zero nos dois, e parte delas virou "parcial": uma regra verdadeira que não responde à pergunta.
    Essa mudança favorece o ajustado na trava, porque ele tinha mais críticas. Por isso o relatório da suíte reservada traz também a conta com a frase do modelo (2M × 4M), e a abertura do README diz se ela mudaria a decisão.
+   Com a regra copiada, a crítica quase some por construção: o texto é da empresa. O risco que sobra muda de nome e aparece em "parcial": uma regra verdadeira no lugar errado, inclusive em pergunta que devia ir para a supervisão. O relatório lista essas respostas uma a uma, e o mínimo de 36 certas
+   em 44 para operar sem revisão continua valendo.
 2. **O código escreve o começo do JSON.** O original não abriu o JSON em 5 de 16 respostas, e o ajustado abriu em todas. Isso se resolve sem treino, então deixou de contar como ganho dele. Esta mudança favorece o original.
 
 O juiz ganhou 8 referências com regra copiada. O texto dele não mudou.
