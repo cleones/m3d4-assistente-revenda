@@ -95,3 +95,8 @@ A Parte 1 rodou de novo em 29/12/2026 com as duas mudanças. As regras escritas 
 
 Os erros que sobraram no ajuste são de escolha da regra: a pergunta sobre visita no sábado recebeu os horários, e não os dias. Nenhuma correção foi feita para eles, porque seria acertar o sistema para 16 perguntas já vistas.
 A etiqueta `congelado-v1` marca este ponto. A suíte reservada entra no repositório só no commit seguinte.
+
+## Depois da suíte reservada
+
+Nada acima mudou depois que as respostas saíram. O que foi feito a partir delas é exploração, e está marcado assim: as duas travas de `src/relacao.py` e a conta em `resultados/exploratorio-trava.md`. As perguntas da reservada já foram lidas, então ela não serve mais para escolher entre versões. A próxima decisão pede
+uma suíte nova.

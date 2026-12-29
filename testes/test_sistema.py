@@ -11,6 +11,7 @@ from src.estatistica import diferenca_pareada, mcnemar_exato, wilson
 from src.juiz import ler_veredito
 from src.metricas import alerta, bruta, desfecho, por_codigo, valor_certo
 from src.prompt import EXEMPLOS, INICIO, completar, exemplos_de_treino, mensagens, sistema, treino
+from src.relacao import reforcar
 from src.saida import finalizar, json_estrito, ler, secoes_do_trecho
 from src.textos import contem, conversoes, numeros, valores
 
@@ -327,6 +328,24 @@ class Juiz(unittest.TestCase):
         self.assertTrue(v["problemas"][0]["confere"])
         self.assertIsNone(ler_veredito("sem json", "x"))
         self.assertIsNone(ler_veredito('{"problemas": [{"tipo": "outro"}], "responde": true}', "x"))
+
+class TravasExploratorias(unittest.TestCase):
+    """src/relacao.py: escritas depois da suíte reservada."""
+
+    def test_regra_de_outro_assunto_nao_sai(self):
+        p = "O contrato do cliente acabou e o roteador continua na casa dele. O que ele faz com o aparelho?"
+        f = finalizar(saida("Planos e equipamento", trecho="Planos com repetidor de sinal incluído", resposta="Fibra Turbo e Fibra Total."), p, "oficial")
+        self.assertEqual(reforcar(f, p, "oficial")["bloqueio"], "relacao")
+
+    def test_plano_pedido_pela_velocidade_vem_da_tabela(self):
+        p = 'a pessoa pediu "aquele de 650 mega". qual é o nome desse plano?'
+        f = finalizar(saida("Planos e equipamento", trecho="Fibra Total (com 1 streaming): 1300/650 Mbps", resposta="Não."), p, "oficial")
+        self.assertTrue(reforcar(f, p, "oficial")["texto"].startswith("Fibra Mais: 650/325 Mbps"))
+
+    def test_resposta_do_mesmo_assunto_passa(self):
+        p = "Quem perdeu a conta consegue outra onde?"
+        f = finalizar(saida("Cobrança", trecho="Quem perdeu a conta baixa outra no portal do assinante", resposta="No portal do assinante."), p, "oficial")
+        self.assertEqual(reforcar(f, p, "oficial"), f)
 
 
 if __name__ == "__main__":

@@ -30,6 +30,18 @@ A seção mostrada ao atendente é sempre uma em que a citação está. Se ela e
 - **Regra verdadeira que não responde à pergunta:** o preço de outro plano, ou a regra vizinha. O atendente não lê nada falso, mas pode sair sem a resposta.
 - **Pergunta que devia ir para a supervisão e recebe uma regra:** a regra é verdadeira, e a decisão continua sendo de outra pessoa.
 
+### O que a suíte reservada mostrou, e o que fecha cada falha
+
+Na combinação recomendada (original, base e código), sobraram 1 crítica e 19 regras fora de lugar em 44 perguntas.
+
+| Falha | Por que passou | O que fecha | Onde |
+|---|---|---|---|
+| "aquele de 650 mega" virou o plano de 1300/650 | a citação existe, e a frase não tinha número para conferir | velocidade é consulta de tabela: o código acha a linha pelo download | `plano_pela_velocidade` |
+| "o que ele faz com o roteador?" recebeu a lista de repetidores | a conferência vê se a regra existe, e não se responde | regra sem palavra em comum com a pergunta vira encaminhamento | `tem_relacao` |
+| "tem visita na segunda?" recebeu os horários | as duas regras falam de visita | nada barato em código; mostrar a seção inteira ou usar um modelo maior | não feito |
+
+As duas primeiras estão em `src/relacao.py`, com teste. Foram escritas depois de ler as respostas e por isso não entram no resultado oficial. O efeito está em `resultados/exploratorio-trava.md`.
+
 ## Estrutura de contexto
 
 ```text
