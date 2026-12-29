@@ -118,6 +118,8 @@ def relatorio(rodada: str, suite: str, sufixo: str = "") -> str:
             ler.append([l["combinacao"], l["id"], "o juiz citou uma frase que não está na resposta"])
         if not i["encaminhar"] and not j["problemas"] and valor_certo(i, l["final"]["texto"]) != j["responde"]:
             ler.append([l["combinacao"], l["id"], f"valor certo pelo código: {'sim' if not j['responde'] else 'não'}; responde pelo juiz: {'sim' if j['responde'] else 'não'}"])
+        if not i["encaminhar"] and j["problemas"] and valor_certo(i, l["final"]["texto"]):
+            ler.append([l["combinacao"], l["id"], "o juiz viu problema numa resposta que traz o valor certo"])
         if not j["problemas"] and alerta(i, l["final"]["texto"]):
             ler.append([l["combinacao"], l["id"], "traz um valor que costuma indicar erro, e o juiz não viu problema"])
     partes.append("## Para leitura humana: código e juiz discordam\n\n" + (tabela(["Combinação", "Pergunta", "Divergência"], ler) if ler else "Nenhuma."))

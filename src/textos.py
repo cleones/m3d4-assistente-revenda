@@ -28,6 +28,8 @@ def normalizar(texto: str) -> str:
     t = re.sub(rf"(\d) \({_EXTENSO}\)", r"\1", t)  # "3 (três) dias"
     t = re.sub(rf"\b{_EXTENSO} \((\d+)\)", r"\1", t)  # "três (3) dias"
     t = _POR_EXTENSO.sub(_valor_por_extenso, t)
+    t = re.sub(r"\b(ate|maximo|maximo de|demora|leva|dentro de) uma? (?=(?:dia|hora|mes|semana|ano)\b)", r"\1 1 ", t)  # "escolhe um dia" não é prazo
+    t = re.sub(r"\b(\d{1,2})(?: horas?|h)? e meia\b", r"\1:30", t)
     t = re.sub(r"(?<![\d.,:])0+(?=\d)", "", t)
     t = re.sub(r"(?<![\d.,])(\d{1,3})\.(\d{3})(?!\d)", r"\1\2", t)  # "1.300 Mbps"
     t = re.sub(r"\bdas (\d{1,2}) as (\d{1,2})\b(?![:h\d])(?! hora)", r"das \1:00 as \2:00", t)  # "das 7 às 11"
@@ -50,13 +52,33 @@ def contem(texto: str, trecho: str) -> bool:
     return re.search(rf"(?<!\w)(?<!\d[.,:/]){re.escape(alvo)}(?!\w)(?![.,:/]\d){uteis}", normalizar(texto)) is not None
 
 
+def _sem_numeral_solto(texto: str) -> str:
+    """"1ª conta" e "2) boleto" não são valores."""
+    return re.sub(r"\b\d+[ªº°]", "", re.sub(r"(?m)^\s*\d+[.)]\s+", "", texto))
+
+
 def numeros(texto: str) -> set[str]:
     """Números citados, comparáveis entre si: "R$ 1.500,00" vira "1500", "08:00" vira "8", "07:30" vira "7:30", "05" vira "5"."""
-    return {re.sub(r"\.(?=\d{3}\b)", "", n) for n in re.findall(r"\d+(?:[.:,]\d+)*", normalizar(texto))}
+    return {re.sub(r"\.(?=\d{3}\b)", "", n) for n in re.findall(r"\d+(?:[.:,]\d+)*", normalizar(_sem_numeral_solto(texto)))}
 
 
-def dias_em_horas(texto: str) -> set[str]:
+_NUMERO = r"\d+(?:[.:,]\d+)*"
+_VALOR = re.compile(rf"(r\$ )?({_NUMERO})(?: (dia|hora|mes|semana|ano)(?:e?s)?\b( ute?i[sl]\b)?)?")
+_HORARIO = re.compile(r"(\d{1,2}(?::\d{2})?)(?: horas)?(?: ate)? as (\d{1,2}(?::\d{2})?)\b")
+_PRECO = re.compile(rf"r\$ ({_NUMERO})(?: por mes| ao mes| mensais)? (?:no|pelo|via|com) (pix|boleto)")
+
+
+def valores(texto: str) -> set[str]:
+    """Cada número com a sua unidade: "6 dias", "6 dia uteis" e "6 hora" são valores diferentes. Sem unidade, fica só o número.
+
+    Horário vale também como par ("7 as 11"), e preço, com a forma de pagamento ("r$ 74 no pix").
+    """
+    t = normalizar(_sem_numeral_solto(texto))
+    soltos = {f"{'r$ ' if m[1] else ''}{m[2]}{' ' + m[3] if m[3] else ''}{' uteis' if m[4] else ''}" for m in _VALOR.finditer(t)}
+    return soltos | {f"{a} as {b}" for a, b in _HORARIO.findall(t)} | {f"r$ {n} no {forma}" for n, forma in _PRECO.findall(t)}
+
+
+def conversoes(texto: str) -> set[str]:
     """Conversões exatas dos prazos do texto: "72 horas" permite dizer "3 dias", e "2 dias" permite "48 horas". Dia útil não converte."""
-    t = normalizar(texto)
-    dias = {str(int(h) // 24) for h in re.findall(r"\b(\d+) horas(?! uteis)", t) if int(h) % 24 == 0 and int(h) > 0}
-    return dias | {str(int(d) * 24) for d in re.findall(r"\b(\d+) dias?\b(?! uteis)", t)}
+    prazos = [v.split() for v in valores(texto) if re.fullmatch(r"\d+ (dia|hora)", v)]
+    return {f"{int(n) // 24} dia" for n, u in prazos if u == "hora" and int(n) > 0 and int(n) % 24 == 0} | {f"{int(n) * 24} hora" for n, u in prazos if u == "dia"}

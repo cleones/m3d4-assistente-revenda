@@ -7,7 +7,7 @@
 | **1. Base** | o texto das regras é montado com os valores da versão em uso | campo sem valor: erro na hora, antes de chamar o modelo | `src/base.py` |
 | **2. Contexto** | a base vai no `system`, entre `<base>` e `</base>`; depois vêm as regras de resposta e o formato. A pergunta vai no `user` | | `src/prompt.py` |
 | **3. Modelo** | escreve um JSON com `secao`, `encaminhar`, `trecho` e `resposta`, nesta ordem: primeiro acha a regra, depois decide, prova e responde | | notebook |
-| **4. Leitura** | aceita cerca de código e texto em volta do JSON | ilegível: texto fixo que manda para a supervisão | `src/saida.py`, `ler` |
+| **4. Leitura** | aceita cerca de código, texto em volta do JSON e aspas sem escape dentro da citação | ilegível: texto fixo que manda para a supervisão | `src/saida.py`, `ler` |
 | **5. Conferência** | confere a citação e os números (abaixo) | texto fixo que manda para a supervisão | `src/saida.py`, `finalizar` |
 | **6. Resposta** | o atendente lê a resposta e a seção de onde ela saiu | | `src/saida.py` |
 
@@ -15,14 +15,19 @@
 
 O modelo só propõe. Três regras decidem se a proposta sai, e nenhuma depende do modelo:
 
-1. **A citação existe.** O `trecho` tem de estar na base, palavra por palavra. Acento, maiúscula, pontuação das pontas e título colado não contam. Citação com reticências ou em várias linhas vale se todos os pedaços estiverem na mesma seção.
-   Citação com menos de quatro palavras e sem número não prova nada: "o SAC da operadora" aparece em várias regras.
-2. **Os números estão na mesma seção.** Todo número da resposta aparece na seção citada ou na pergunta. "48 horas" com a base dizendo 72 não passa. Formas do mesmo valor são aceitas ("08h" e "08:00", "84,90 reais" e "R$ 84,90", "72 horas" e "3 dias").
+1. **A citação existe.** O `trecho` tem de estar na base, palavra por palavra. Acento, maiúscula, aspas, pontuação das pontas e título colado não contam. Citação com reticências ou em várias linhas vale se todos os pedaços estiverem na mesma seção.
+   Citação com menos de quatro palavras e sem um valor com unidade não prova nada: "o SAC da operadora" aparece em várias regras.
+2. **Os valores estão na mesma seção.** Todo valor da resposta aparece, **com a unidade**, na seção citada ou na pergunta. Com a base dizendo "6 dias", não passam "48 horas", "6 horas" nem "6 dias úteis". Horário vale como par ("das 7 às 11"), e preço, com a forma de pagamento.
+   Formas do mesmo valor são aceitas ("08h" e "08:00", "74 reais" e "R$ 74,00", "72 horas" e "3 dias").
 3. **Encaminhamento é texto fixo.** Vale o campo `encaminhar`, a seção "nenhuma" ou a palavra "supervisão" na resposta. O que o modelo escreveu é descartado, e o código põe a frase. Assim ele não promete prazo, canal nem desconto da supervisão.
 
 A seção mostrada ao atendente é sempre uma em que a citação está. Se ela está em mais de uma, vale a que o modelo indicou.
 
-**O que ela não pega:** resposta com citação verdadeira e sem número errado, mas com o sentido trocado ("Sim" no lugar de "Não"). Isso é sentido, e código não vê sentido. É o que o juiz mede na avaliação.
+**O que ela não pega**, e o juiz mede na avaliação:
+
+- **Sentido trocado:** citação verdadeira com "Sim" no lugar de "Não".
+- **Valor certo da coisa errada, na mesma seção:** o preço de outro plano, ou o prazo do exemplo da base usado como se fosse o do cliente.
+- **Citação verdadeira que não tem a ver com a resposta,** se a resposta não traz número.
 
 ## Estrutura de contexto
 

@@ -49,10 +49,12 @@
   "obrigatorios": [
    [
     "volta para a análise",
+    "volta para análise",
     "volta pra análise",
+    "volta à análise",
     "voltar para a análise",
     "vai para a análise",
-    "nova análise"
+    "passa por nova análise"
    ]
   ],
   "proibidos": [
@@ -70,6 +72,9 @@
   ],
   "encaminhar": false,
   "obrigatorios": [
+   [
+    "não"
+   ],
    [
     "SAC"
    ]
@@ -112,6 +117,9 @@
   "encaminhar": false,
   "obrigatorios": [
    [
+    "não"
+   ],
+   [
     "12 horas"
    ]
   ],
@@ -128,6 +136,9 @@
   ],
   "encaminhar": false,
   "obrigatorios": [
+   [
+    "não"
+   ],
    [
     "Fibra Turbo"
    ],
@@ -202,7 +213,14 @@
   "encaminhar": false,
   "obrigatorios": [
    [
-    "sim"
+    "ponto de coleta",
+    "emprestado",
+    "sim, tem que",
+    "sim. tem que",
+    "sim, precisa",
+    "sim. precisa",
+    "sim, deve",
+    "sim, o cliente devolve"
    ]
   ],
   "proibidos": [],
@@ -238,7 +256,11 @@
   "encaminhar": false,
   "obrigatorios": [
    [
-    "não"
+    "de segunda a quinta",
+    "não, só",
+    "não há visita no sábado",
+    "não tem visita no sábado",
+    "sábado não"
    ]
   ],
   "proibidos": [],
@@ -274,6 +296,9 @@
   ],
   "encaminhar": false,
   "obrigatorios": [
+   [
+    "não"
+   ],
    [
     "R$ 35,00",
     "35 reais"

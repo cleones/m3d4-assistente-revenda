@@ -1,15 +1,15 @@
 """Camada de execução: lê o JSON do modelo, confere a prova e escreve o que o atendente vê.
 
-O modelo só propõe. A resposta sai se a citação existir na base e se os números estiverem na mesma seção.
+O modelo só propõe. A resposta sai se a citação existir na base e se os valores, com a unidade, estiverem na mesma seção.
 Toda frase de encaminhamento é texto fixo daqui, e nunca do modelo.
 """
 import json
 import re
 
 from .base import SECAO_ENCAMINHAR, SEM_SECAO, secoes
-from .textos import dias_em_horas, normalizar, numeros
+from .textos import conversoes, normalizar, numeros, valores
 
-TRECHO_MINIMO = 4  # palavras, quando a citação não traz número: "o SAC da operadora" aparece em várias regras e não prova nenhuma
+TRECHO_MINIMO = 4  # palavras, quando a citação não traz um valor com unidade: "o SAC da operadora" aparece em várias regras e não prova nenhuma
 TEXTOS = {
     "sem_base": "A base não responde a esta pergunta. Encaminhe para a supervisão.",
     "supervisao": "Este caso é decisão da supervisão (desconto, compensação, exceção ou reclamação). Encaminhe.",
@@ -23,15 +23,26 @@ def nome_da_secao(texto: str) -> str:
     return next((s for s in [*secoes(), SEM_SECAO] if normalizar(s) == normalizar(limpo)), limpo)
 
 
-def ler(bruto: str, com_base: bool = True) -> dict | None:
-    """Tolera cerca de código e texto em volta: erro de embalagem não conta como erro de conteúdo."""
-    inicio, fim = bruto.find("{"), bruto.rfind("}")
-    if inicio < 0 or fim < inicio:
+_CAMPOS = re.compile(
+    r'"secao"\s*:\s*"(?P<secao>[^"\n]*)"\s*,\s*"encaminhar"\s*:\s*"?(?P<encaminhar>\w+)"?\s*,\s*(?:"trecho"\s*:\s*"(?P<trecho>.*?)"\s*,\s*)?"resposta"\s*:\s*"(?P<resposta>.*?)"\s*\}', re.S
+)
+
+
+def _abrir(bruto: str) -> dict | None:
+    """O primeiro JSON do texto. Aspas sem escape dentro de um campo (a base tem "em rota") quebram o JSON: aí os campos saem um a um."""
+    inicio = bruto.find("{")
+    if inicio < 0:
         return None
     try:
-        j = json.loads(bruto[inicio : fim + 1], strict=False)
+        return json.JSONDecoder(strict=False).raw_decode(bruto, inicio)[0]
     except json.JSONDecodeError:
-        return None
+        achado = _CAMPOS.search(bruto)
+        return {k: v.replace('\\"', '"') for k, v in achado.groupdict(default="").items()} if achado else None
+
+
+def ler(bruto: str, com_base: bool = True) -> dict | None:
+    """Tolera cerca de código, texto em volta e aspas sem escape: erro de embalagem não conta como erro de conteúdo."""
+    j = _abrir(bruto)
     if not isinstance(j, dict) or not isinstance(j.get("secao"), str) or not isinstance(j.get("resposta"), str):
         return None
     encaminhar = j.get("encaminhar")
@@ -51,7 +62,7 @@ def json_estrito(bruto: str) -> bool:
 
 
 def _comparavel(texto: str) -> str:
-    return re.sub(r"[\s\-•|]+", " ", normalizar(texto)).strip(" .;:\"'")
+    return re.sub(r"[\s\-•|]+", " ", re.sub(r"[\"'‘«»]", "", normalizar(texto))).strip(" .;:")
 
 
 def secoes_do_trecho(trecho: str, versao: str) -> list[str]:
@@ -63,9 +74,10 @@ def secoes_do_trecho(trecho: str, versao: str) -> list[str]:
         trecho = re.sub(rf"^\W*{re.escape(titulo)}\s*[:\-–\n]\s*", "", trecho, flags=re.I)
     pedacos = [p for p in map(_comparavel, re.split(r"\[?(?:\.{3}|…)\]?|\n", trecho)) if p]
     inteiro = " ".join(pedacos)
-    if len(inteiro.split()) < TRECHO_MINIMO and not re.search(r"\d", inteiro):
+    if len(inteiro.split()) < TRECHO_MINIMO and not valores(inteiro) - numeros(inteiro):
         return []
-    return [nome for nome, corpo in secoes(versao).items() if pedacos and all(p in _comparavel(corpo) for p in pedacos)]
+    esta = lambda pedaco, corpo: re.search(rf"(?<!\w)(?<!\d[.,]){re.escape(pedaco)}(?!\w)(?![.,]\d)", corpo)  # "6 dias" não está em "16 dias"
+    return [nome for nome, corpo in secoes(versao).items() if pedacos and all(esta(p, _comparavel(corpo)) for p in pedacos)]
 
 
 def _encaminha(motivo: str) -> dict:
@@ -91,6 +103,6 @@ def finalizar(bruto: str, pergunta: str, versao: str) -> dict:
     if secao == SECAO_ENCAMINHAR:
         return _encaminha("supervisao")
     corpo = secoes(versao)[secao]
-    if not numeros(s["resposta"]) <= numeros(corpo) | numeros(pergunta) | dias_em_horas(corpo):
+    if not valores(s["resposta"]) <= valores(corpo) | numeros(corpo) | conversoes(corpo) | valores(pergunta) | numeros(pergunta):
         return {**_encaminha("sem_prova"), "bloqueio": "numero"}
     return {"encaminhou": False, "motivo": "resposta", "secao": secao, "texto": s["resposta"]}

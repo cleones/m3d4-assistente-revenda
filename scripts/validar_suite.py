@@ -68,6 +68,8 @@ def avisos(itens: list[dict]) -> list[str]:
         base = "\n".join(secoes(q["base"]).values())
         if any(contem(base, preencher(p, q["base"])) for p in q["proibidos"]):
             saida.append(f"{q['id']}: um proibido é verdade na base desta pergunta")
+        if normalizar(q["gabarito"]).startswith("nao") and "nao" not in {normalizar(f) for grupo in q["obrigatorios"] for f in grupo}:
+            saida.append(f"{q['id']}: o gabarito nega, e nenhum obrigatório exige o não")
         for grupo in q["obrigatorios"]:
             if any(contem(q["pergunta"], preencher(f, q["base"])) for f in grupo):
                 saida.append(f"{q['id']}: repetir a pergunta já atende a um obrigatório")

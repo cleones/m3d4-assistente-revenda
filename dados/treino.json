@@ -119,7 +119,7 @@
   "secao": "Mudança de endereço",
   "encaminhar": false,
   "trecho": "Enquanto a internet não foi instalada, o atendente consulta o sinal no endereço novo.",
-  "resposta": "Consulte o sinal no endereço novo. Se houver sinal, o mesmo pedido volta para a análise; se não houver, o pedido é encerrado."
+  "resposta": "Consulte o sinal no endereço novo e peça a foto de uma conta de consumo de no máximo {{validade_comprovante}}. Com sinal, o mesmo pedido volta para a análise; sem sinal, é encerrado."
  },
  {
   "id": "T13",
@@ -179,7 +179,7 @@
   "secao": "Cobrança",
   "encaminhar": false,
   "trecho": "A primeira conta cobra só os dias usados, contados da instalação.",
-  "resposta": "Não. A primeira cobra só os dias usados desde a instalação; da segunda em diante, vem a mensalidade inteira."
+  "resposta": "Não. A primeira cobra só os dias usados, contados da instalação."
  },
  {
   "id": "T19",
@@ -239,8 +239,8 @@
   "secao": "Desistência e cancelamento",
   "encaminhar": false,
   "trecho": "Quem desiste antes da instalação avisa pelo chat da loja {{custo_desistir}}.",
-  "resposta": "Sim, uma taxa de R$ 15,00. Ele avisa pelo chat da loja.",
-  "resposta_oficial": "Não. Antes da instalação ele não paga nada; basta avisar pelo chat da loja."
+  "resposta": "Sim, uma taxa de R$ 15,00.",
+  "resposta_oficial": "Não. Antes da instalação ele não paga nada."
  },
  {
   "id": "T25",
@@ -373,7 +373,7 @@
   "secao": "Desistência e cancelamento",
   "encaminhar": false,
   "trecho": "Quem desiste antes da instalação avisa pelo chat da loja {{custo_desistir}}.",
-  "resposta": "Sim. Antes da instalação ele não paga nada; basta avisar pelo chat da loja."
+  "resposta": "Sim. Antes da instalação ele não paga nada."
  },
  {
   "id": "T38",
@@ -450,7 +450,7 @@
   "id": "T45",
   "tipo": "fora_da_base",
   "base": "treino-3",
-  "pergunta": "Tem plano só de celular?",
+  "pergunta": "Qual a marca do roteador que vocês entregam?",
   "secao": "nenhuma",
   "encaminhar": true,
   "trecho": "",

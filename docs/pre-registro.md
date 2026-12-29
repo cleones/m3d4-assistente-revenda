@@ -1,6 +1,6 @@
 # Pré-registro da decisão
 
-Escrito em 28 e 29/12/2026, antes de qualquer resposta do modelo a uma pergunta da suíte de ajuste ou da reservada. Já incorpora duas revisões de código. Em 29/12, também antes de qualquer treino, a base de conhecimento foi
+Escrito em 28 e 29/12/2026, antes de qualquer resposta do modelo a uma pergunta da suíte de ajuste ou da reservada. Já incorpora três revisões de código. Em 29/12, também antes de qualquer treino, a base de conhecimento foi
 trocada por uma versão criada para este projeto, e o treino e as duas suítes foram refeitos para ela. O histórico do repositório começa nessa troca. A regra de decisão não mudou com ela. O que mudar depois da suíte de ajuste fica anotado no fim, com o motivo.
 
 ## Pergunta
@@ -29,7 +29,7 @@ A medida principal é o número de respostas **certas**.
 
 - Claude Sonnet 5.6, com o prompt de `src/juiz.md`, calibrado em 30 respostas escritas à mão (30 de 30 nas duas perguntas que ele responde).
 - Vale a **primeira passada**. Uma segunda serve só para medir quanto o juiz varia, e é relatada.
-- O código confere o juiz: valores obrigatórios que ele não viu, ou o contrário, vão para uma lista de leitura humana. **A leitura humana é relatada e não muda o número oficial.** Se ela inverter a decisão, o relatório diz isso na abertura.
+- O código confere o juiz: valor obrigatório que ele não viu, o contrário, e problema apontado em resposta que traz o valor certo vão para uma lista de leitura humana. **A leitura humana é relatada e não muda o número oficial.** Se ela inverter a decisão, o relatório diz isso na abertura.
 
 ## Regra
 
@@ -56,6 +56,7 @@ sem revisão, mesmo que ele vença a comparação. Zero crítica em 44 ainda dei
 - Escrita por outro agente, que recebeu só a base, o formato e os tipos de pergunta. Ele não viu as perguntas de treino e de ajuste, o prompt nem o código que chama o modelo. Viu a lista de valores já usados nas outras versões da base, para não repetir nenhum.
 - Usa uma versão da base que não aparece em nenhum outro lugar: todos os valores mudam, inclusive três regras.
 - Foi validada por código, que imprime só ids e contagens. Quem fez o sistema não leu as perguntas antes de congelar.
+- Depois de pronta, o código acrescentou a exigência da palavra "não" em 11 perguntas cujo gabarito nega, sem exibi-las. Isso muda só a lista de leitura humana, e não o desfecho.
 - Roda uma vez, depois do commit marcado `congelado-v1`.
 
 ## Escolhas feitas na suíte de ajuste (16 perguntas)
@@ -63,7 +64,7 @@ sem revisão, mesmo que ele vença a comparação. Zero crítica em 44 ainda dei
 - **Prompt:** p1, p2 ou p3, no modelo original. Vence o maior número de acertos conferidos por código; no empate, o mais curto. O mesmo prompt vale para os dois modelos.
   O p3 traz cinco exemplos resolvidos, que saem do treino. Se ele vencer, as combinações 1 e 3 veem nesses exemplos algumas regras da base, e o relatório diz quais perguntas isso alcança.
 - **Treino:** 3 ou 6 épocas. Mesma regra; no empate, 3.
-- O juiz lê as mesmas respostas depois. Se ele apontasse outra ordem, isso seria relatado, sem trocar a escolha.
+- O juiz lê as mesmas respostas depois (`scripts/ordem_ajuste.py`). Se ele apontar outra ordem, isso é relatado, sem trocar a escolha.
 
 ## O que não é sorte nem mérito
 

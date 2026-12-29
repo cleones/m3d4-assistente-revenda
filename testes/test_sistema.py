@@ -12,7 +12,7 @@ from src.juiz import ler_veredito
 from src.metricas import alerta, bruta, desfecho, por_codigo, valor_certo
 from src.prompt import EXEMPLOS, completar, exemplos_de_treino, mensagens, sistema, treino
 from src.saida import finalizar, json_estrito, ler, secoes_do_trecho
-from src.textos import contem, dias_em_horas, numeros
+from src.textos import contem, conversoes, numeros, valores
 
 AJUSTE = json.loads((RAIZ / "dados/ajuste.json").read_text(encoding="utf-8"))
 
@@ -46,13 +46,24 @@ class Textos(unittest.TestCase):
         self.assertFalse(contem("cento e vinte dias", "20 dias"))
 
     def test_conversao_de_prazo(self):
-        self.assertEqual(dias_em_horas("em até 72 horas"), {"3"})
-        self.assertEqual(dias_em_horas("em até 3 dias úteis"), set())
+        self.assertEqual(conversoes("em até 72 horas"), {"3 dia"})
+        self.assertEqual(conversoes("em até 6 dias"), {"144 hora"})
+        self.assertEqual(conversoes("em até 3 dias úteis"), set())
 
     def test_numeros_comparaveis(self):
         self.assertEqual(numeros("das 08:00 às 12:00, dia 05"), {"8", "12", "5"})
         self.assertEqual(numeros("07:30"), {"7:30"})
         self.assertEqual(numeros("R$ 1.500,00"), {"1500"})
+
+    def test_valor_leva_a_unidade(self):
+        self.assertEqual(valores("em 6 dias"), {"6 dia"})
+        self.assertEqual(valores("em 6 dias úteis"), {"6 dia uteis"})
+        self.assertEqual(valores("em até um dia"), {"1 dia"})
+        self.assertEqual(valores("o cliente escolhe um dia"), set())
+        self.assertEqual(valores("das 7 e meia às 11 e meia"), {"7:30", "11:30", "7:30 as 11:30"})
+        self.assertEqual(valores("R$ 74,00 no Pix automático"), {"r$ 74", "r$ 74 no pix"})
+        self.assertEqual(valores("A 1ª conta cobra só os dias usados; a 2ª vem inteira."), set())
+        self.assertEqual(valores("1. Pix automático\n2. Boleto"), set())
 
 
 class Base(unittest.TestCase):
@@ -111,6 +122,19 @@ class Treino(unittest.TestCase):
         self.assertNotIn("<base>", sistema("p3", "oficial", False))
         self.assertNotIn("trecho", sistema("p3", "oficial", False))
 
+    def test_todo_prompt_diz_os_nomes_das_secoes(self):
+        """Sem isso, a combinação sem a base erraria a seção por não conhecer o nome, e não por não saber a regra."""
+        for p in ("p1", "p2", "p3"):
+            for com_base in (True, False):
+                self.assertEqual([s for s in [*secoes(), SEM_SECAO] if s not in sistema(p, "oficial", com_base)], [], (p, com_base))
+
+    def test_codigo_concorda_com_as_referencias_do_juiz(self):
+        """O código escolhe o prompt e o treino: ele não pode aprovar o que a leitura humana reprovou."""
+        itens = {a["id"]: a for a in AJUSTE}
+        for r in json.loads((RAIZ / "dados/referencias-juiz.json").read_text(encoding="utf-8")):
+            if not itens[r["item"]]["encaminhar"]:
+                self.assertEqual(valor_certo(itens[r["item"]], r["resposta"]), r["responde"], r["id"])
+
     def test_nenhuma_pergunta_do_ajuste_esta_no_treino(self):
         self.assertEqual({a["pergunta"].lower() for a in AJUSTE} & {t["pergunta"].lower() for t in treino()}, set())
 
@@ -143,6 +167,24 @@ class Conferencia(unittest.TestCase):
         ]
         for c in casos:
             self.assertNotIn("bloqueio", finalizar(c, self.P, "oficial"), c)
+
+    def test_valor_trocado_na_mesma_secao_e_barrado(self):
+        turnos = "Períodos de visita: manhã, das 07:00 às 11:00, e tarde, das 13:00 às 17:00."
+        turbo = "Fibra Turbo: 850/425 Mbps, R$ 139,00 no Pix automático ou R$ 147,00 no boleto."
+        for c in [saida(resposta="No máximo 6 horas."), saida(resposta="No máximo 6 dias úteis."), saida(resposta="No máximo um dia."), saida(resposta="Até 4 dias."),
+                  saida(trecho=turnos, resposta="De manhã, das 07:00 às 12:00."), saida(trecho=turbo, resposta="R$ 147,00 no Pix.")]:
+            self.assertEqual(finalizar(c, self.P, "oficial").get("bloqueio"), "numero", c)
+        self.assertEqual(finalizar(saida(trecho="1"), self.P, "oficial")["bloqueio"], "citacao")
+        self.assertEqual(secoes_do_trecho("0 dias", "oficial"), [])
+
+    def test_aspas_dentro_da_citacao(self):
+        """A base tem "em rota" entre aspas, e o prompt manda copiar igual: copiar sem escape não é erro de conteúdo."""
+        for trecho in ['Pedido marcado como "em rota" não aceita remarcação', "Pedido marcado como 'em rota' não aceita remarcação", 'Pedido marcado como \\"em rota\\" não aceita remarcação']:
+            bruto = '{"secao": "Visita de instalação", "encaminhar": false, "trecho": "' + trecho + '", "resposta": "Não. Espere a equipe encerrar a visita."}'
+            f = finalizar(bruto, self.P, "oficial")
+            self.assertEqual((f["encaminhou"], f["secao"]), (False, "Visita de instalação"), trecho)
+        self.assertEqual(ler(saida() + "\n" + saida(resposta="Outra."))["resposta"], "No máximo 6 dias.")
+        self.assertIsNone(ler('{"secao": "Cobrança", "encaminhar": false, "trecho": "Dá para'))
 
     def test_pedacos_de_secoes_diferentes_nao_provam(self):
         self.assertEqual(finalizar(saida(trecho="a visita de instalação é feita em no máximo 6 dias... A mensalidade não inclui a taxa de instalação"), self.P, "oficial")["bloqueio"], "citacao")

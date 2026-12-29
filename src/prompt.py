@@ -61,7 +61,8 @@ def sistema(prompt: str, versao: str, com_base: bool) -> str:
     base = f"<base>\n{texto_da_base(versao)}\n</base>" if com_base else ""
     if prompt == "p1":
         fonte = "Responda usando só a base acima." if com_base else "Responda com as regras da empresa."
-        partes = [ABERTURA, base, f"{fonte} Se não souber, encaminhe para a supervisão. Responda neste JSON: {_formato(com_base)}"]
+        nomes = "; ".join([*secoes(), SEM_SECAO])
+        partes = [ABERTURA, base, f'{fonte} Se não souber, encaminhe para a supervisão. Responda neste JSON: {_formato(com_base)}\nA "secao" é uma destas: {nomes}.']
     elif prompt in ("p2", "p3"):
         partes = [ABERTURA, base, _regras(com_base), f"Formato: {_formato(com_base)}"]
         if prompt == "p3":
