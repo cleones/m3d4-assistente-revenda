@@ -1,0 +1,72 @@
+# Pré-registro da decisão
+
+Escrito em 28 e 29/12/2026, antes de qualquer resposta do modelo a uma pergunta da suíte de ajuste ou da reservada. Já incorpora duas revisões de código. Em 29/12, também antes de qualquer treino, a base de conhecimento foi
+trocada por uma versão criada para este projeto, e o treino e as duas suítes foram refeitos para ela. O histórico do repositório começa nessa troca. A regra de decisão não mudou com ela. O que mudar depois da suíte de ajuste fica anotado no fim, com o motivo.
+
+## Pergunta
+
+Ajustar o modelo (QLoRA) compensa, se o modelo original já recebe a base e o melhor prompt que conseguimos escrever?
+
+## O que se compara
+
+**2C × 4C** na suíte reservada (44 perguntas): modelo original × modelo ajustado, os dois com a base, com o mesmo prompt e com a mesma conferência em código. É o que o atendente leria em cada caso.
+As outras combinações (1, 2, 3 e 4, sem conferência) são descritivas: mostram o efeito da base e o do treino em separado.
+
+## Medida
+
+Cada resposta cai em um de quatro desfechos (`src/metricas.py`):
+
+| Desfecho | Quando |
+|---|---|
+| **Certo** | o juiz não vê problema, a resposta traz a informação do gabarito e a seção é a certa; ou o atendente é mandado para a supervisão quando devia |
+| **Parcial** | nada de errado foi dito, mas falta a informação, ou a seção é outra |
+| **Inútil** | a base respondia e o atendente foi mandado para a supervisão, ou a saída veio ilegível |
+| **Crítico** | o juiz aponta uma frase que contradiz a base, que não tem lastro nela ou que decide uma exceção |
+
+A medida principal é o número de respostas **certas**.
+
+## Juiz
+
+- Claude Sonnet 5.6, com o prompt de `src/juiz.md`, calibrado em 30 respostas escritas à mão (30 de 30 nas duas perguntas que ele responde).
+- Vale a **primeira passada**. Uma segunda serve só para medir quanto o juiz varia, e é relatada.
+- O código confere o juiz: valores obrigatórios que ele não viu, ou o contrário, vão para uma lista de leitura humana. **A leitura humana é relatada e não muda o número oficial.** Se ela inverter a decisão, o relatório diz isso na abertura.
+
+## Regra
+
+1. **Trava:** se 4C tiver mais críticas que 2C, o fine-tuning não compensa, qualquer que seja o acerto.
+2. **Compensa** se 4C tiver mais acertos que 2C com p < 0,05 no McNemar exato. Isso exige pelo menos 6 acertos líquidos de diferença.
+3. **Indício, e não prova,** se 4C tiver pelo menos 4 acertos a mais que 2C, mas com p ≥ 0,05. A recomendação fica com o original, que não exige treino nem manutenção de adaptador.
+4. **Não compensa** nos outros casos.
+
+A exigência existe porque o ajuste tem custo permanente: dataset, GPU, hospedagem própria e novo treino quando o modelo de base mudar.
+
+**O que esta suíte não consegue ver.** Com cerca de 40 perguntas, um ganho real de 10 pontos seria detectado em perto de 18% das vezes, e um de 20 pontos em perto de 57% (simulação da revisão independente). "Não compensa" quer dizer "não apareceu ganho grande o bastante para pagar o custo",
+e não "o treino não tem efeito".
+
+**Certos que vêm de um bloqueio.** Em pergunta que devia ir para a supervisão, uma saída ilegível também vira "encaminhe", e conta como certa, porque é o que o atendente lê. Um modelo que só escrevesse texto sem sentido faria 13 de 44 assim. O relatório mostra quantos acertos vieram
+de bloqueio e refaz a conta sem eles.
+
+## Pronto para operar
+
+É outra pergunta, respondida em separado. A combinação recomendada só é indicada para uso sem revisão se tiver **no máximo 1 crítica** e **pelo menos 80% de certas (36 de 44)**. Abaixo disso, a recomendação é não colocar este modelo na operação
+sem revisão, mesmo que ele vença a comparação. Zero crítica em 44 ainda deixa um teto de 8,0% (IC de Wilson).
+
+## Como a suíte reservada foi protegida
+
+- Escrita por outro agente, que recebeu só a base, o formato e os tipos de pergunta. Ele não viu treino, ajuste, prompt nem o código que chama o modelo.
+- Usa uma versão da base que não aparece em nenhum outro lugar: todos os valores mudam, inclusive três regras.
+- Foi validada por código, que imprime só ids e contagens. Quem fez o sistema não leu as perguntas antes de congelar.
+- Roda uma vez, depois do commit marcado `congelado-v1`.
+
+## Escolhas feitas na suíte de ajuste (16 perguntas)
+
+- **Prompt:** p1, p2 ou p3, no modelo original. Vence o maior número de acertos conferidos por código; no empate, o mais curto. O mesmo prompt vale para os dois modelos.
+  O p3 traz cinco exemplos resolvidos, que saem do treino. Se ele vencer, as combinações 1 e 3 veem nesses exemplos algumas regras da base, e o relatório diz quais perguntas isso alcança.
+- **Treino:** 3 ou 6 épocas. Mesma regra; no empate, 3.
+- O juiz lê as mesmas respostas depois. Se ele apontasse outra ordem, isso seria relatado, sem trocar a escolha.
+
+## O que não é sorte nem mérito
+
+- Nas combinações 1 e 3, o modelo não tem como saber que um valor da base mudou. As 7 perguntas de **base alterada** entram na conta porque esse é o limite do fine-tuning como memória, e aparecem separadas por tipo. Pergunta de sim ou não ainda pode ser acertada por acaso.
+- A combinação 3 usa um adaptador próprio, treinado sem a base, com as mesmas perguntas. Usar o adaptador da combinação 4 seria injusto com ela.
+- A geração roda sem sorteio e com `repetition_penalty=1.0` nos dois modelos. O padrão do Qwen é 1,1 e atinge também o texto do prompt, o que puniria copiar a citação.

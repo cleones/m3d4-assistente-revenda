@@ -1,0 +1,107 @@
+{
+  "oficial": {
+    "prazo_aprovacao": "4 dias úteis",
+    "prazo_instalacao": "6 dias",
+    "turno_manha": "07:00 às 11:00",
+    "turno_tarde": "13:00 às 17:00",
+    "dias_instalacao": "As visitas acontecem de segunda a sexta-feira e também no sábado. No domingo não há visita.",
+    "prazo_mensagem": "12 horas",
+    "validade_comprovante": "90 dias",
+    "permanencia": "10 meses",
+    "taxa_instalacao": "R$ 60,00",
+    "meses_promocao": "8 meses",
+    "planos": [
+      ["Fibra Leve", "200/100 Mbps", "R$ 74,00", "R$ 82,00"],
+      ["Fibra Lar", "450/225 Mbps", "R$ 89,00", "R$ 97,00"],
+      ["Fibra Mais", "650/325 Mbps", "R$ 109,00", "R$ 117,00"],
+      ["Fibra Turbo", "850/425 Mbps", "R$ 139,00", "R$ 147,00"],
+      ["Fibra Total (com 1 streaming)", "1300/650 Mbps", "R$ 219,00", "R$ 227,00"]
+    ],
+    "planos_repetidor": "Fibra Turbo e Fibra Total",
+    "custo_desistir": "e não paga nada"
+  },
+  "treino-1": {
+    "prazo_aprovacao": "10 dias",
+    "prazo_instalacao": "48 horas",
+    "turno_manha": "07:30 às 11:30",
+    "turno_tarde": "13:30 às 17:30",
+    "dias_instalacao": "As visitas acontecem só de segunda a sexta-feira. No sábado e no domingo não há visita.",
+    "prazo_mensagem": "2 dias úteis",
+    "validade_comprovante": "60 dias",
+    "permanencia": "18 meses",
+    "taxa_instalacao": "R$ 49,90",
+    "meses_promocao": "6 meses",
+    "planos": [
+      ["Fibra Leve", "300/150 Mbps", "R$ 79,90", "R$ 87,90"],
+      ["Fibra Lar", "400/200 Mbps", "R$ 95,90", "R$ 103,90"],
+      ["Fibra Mais", "550/275 Mbps", "R$ 112,90", "R$ 120,90"],
+      ["Fibra Turbo", "800/400 Mbps", "R$ 142,90", "R$ 150,90"],
+      ["Fibra Total (com 1 streaming)", "1500/750 Mbps", "R$ 289,90", "R$ 297,90"]
+    ],
+    "planos_repetidor": "Fibra Mais, Fibra Turbo e Fibra Total",
+    "custo_desistir": "e paga R$ 25,00 de taxa"
+  },
+  "treino-2": {
+    "prazo_aprovacao": "7 dias",
+    "prazo_instalacao": "5 dias úteis",
+    "turno_manha": "09:00 às 12:30",
+    "turno_tarde": "14:00 às 19:00",
+    "dias_instalacao": "As visitas acontecem todos os dias, inclusive no sábado e no domingo.",
+    "prazo_mensagem": "24 horas",
+    "validade_comprovante": "30 dias",
+    "permanencia": "6 meses",
+    "taxa_instalacao": "R$ 99,00",
+    "meses_promocao": "3 meses",
+    "planos": [
+      ["Fibra Leve", "250/125 Mbps", "R$ 69,90", "R$ 75,90"],
+      ["Fibra Lar", "520/260 Mbps", "R$ 92,90", "R$ 99,90"],
+      ["Fibra Mais", "700/350 Mbps", "R$ 119,90", "R$ 128,90"],
+      ["Fibra Turbo", "1100/550 Mbps", "R$ 149,90", "R$ 158,90"],
+      ["Fibra Total (com 1 streaming)", "2200/1100 Mbps", "R$ 349,90", "R$ 358,90"]
+    ],
+    "planos_repetidor": "só o Fibra Total",
+    "custo_desistir": "e não paga nada nas primeiras 24 horas; depois disso, paga R$ 40,00 de taxa"
+  },
+  "treino-3": {
+    "prazo_aprovacao": "20 dias",
+    "prazo_instalacao": "96 horas",
+    "turno_manha": "08:30 às 12:00",
+    "turno_tarde": "12:30 às 17:00",
+    "dias_instalacao": "As visitas acontecem de terça-feira a sábado. No domingo e na segunda-feira não há visita.",
+    "prazo_mensagem": "5 dias úteis",
+    "validade_comprovante": "120 dias",
+    "permanencia": "24 meses",
+    "taxa_instalacao": "R$ 29,90",
+    "meses_promocao": "9 meses",
+    "planos": [
+      ["Fibra Leve", "320/160 Mbps", "R$ 88,90", "R$ 96,90"],
+      ["Fibra Lar", "480/240 Mbps", "R$ 99,50", "R$ 107,50"],
+      ["Fibra Mais", "620/310 Mbps", "R$ 115,50", "R$ 123,50"],
+      ["Fibra Turbo", "950/475 Mbps", "R$ 131,50", "R$ 139,50"],
+      ["Fibra Total (com 1 streaming)", "1600/800 Mbps", "R$ 305,50", "R$ 313,50"]
+    ],
+    "planos_repetidor": "todos",
+    "custo_desistir": "e paga R$ 15,00 de taxa"
+  },
+  "ajuste": {
+    "prazo_aprovacao": "12 dias",
+    "prazo_instalacao": "8 dias úteis",
+    "turno_manha": "08:00 às 11:00",
+    "turno_tarde": "14:30 às 18:30",
+    "dias_instalacao": "As visitas acontecem só de segunda a quinta-feira. De sexta-feira a domingo não há visita.",
+    "prazo_mensagem": "36 horas",
+    "validade_comprovante": "45 dias",
+    "permanencia": "15 meses",
+    "taxa_instalacao": "R$ 75,00",
+    "meses_promocao": "4 meses",
+    "planos": [
+      ["Fibra Leve", "280/140 Mbps", "R$ 76,50", "R$ 83,50"],
+      ["Fibra Lar", "420/210 Mbps", "R$ 91,50", "R$ 98,50"],
+      ["Fibra Mais", "610/305 Mbps", "R$ 108,50", "R$ 116,50"],
+      ["Fibra Turbo", "900/450 Mbps", "R$ 127,50", "R$ 136,50"],
+      ["Fibra Total (com 1 streaming)", "1700/850 Mbps", "R$ 299,50", "R$ 308,50"]
+    ],
+    "planos_repetidor": "Fibra Lar, Fibra Mais, Fibra Turbo e Fibra Total",
+    "custo_desistir": "e paga R$ 35,00 de taxa"
+  }
+}

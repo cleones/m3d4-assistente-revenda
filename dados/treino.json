@@ -1,0 +1,649 @@
+[
+ {
+  "id": "T01",
+  "tipo": "na_base",
+  "base": "oficial",
+  "pergunta": "Saiu a liberação do pedido agora. Que prazo eu passo pra visita?",
+  "secao": "Análise do pedido e prazo",
+  "encaminhar": false,
+  "trecho": "Com o pedido liberado, a visita de instalação é feita em no máximo {{prazo_instalacao}}.",
+  "resposta": "No máximo {{prazo_instalacao}} depois da liberação."
+ },
+ {
+  "id": "T02",
+  "tipo": "na_base",
+  "base": "treino-1",
+  "pergunta": "depois de liberado demora quanto pra instalar?",
+  "secao": "Análise do pedido e prazo",
+  "encaminhar": false,
+  "trecho": "Com o pedido liberado, a visita de instalação é feita em no máximo {{prazo_instalacao}}.",
+  "resposta": "No máximo {{prazo_instalacao}} depois da liberação."
+ },
+ {
+  "id": "T03",
+  "tipo": "na_base",
+  "base": "treino-2",
+  "pergunta": "Qual é o tempo de instalação de um pedido que já passou na análise?",
+  "secao": "Análise do pedido e prazo",
+  "encaminhar": false,
+  "trecho": "Com o pedido liberado, a visita de instalação é feita em no máximo {{prazo_instalacao}}.",
+  "resposta": "No máximo {{prazo_instalacao}} depois da liberação."
+ },
+ {
+  "id": "T04",
+  "tipo": "na_base",
+  "base": "treino-3",
+  "pergunta": "Esse pedido continua na análise. Até quando pode demorar a resposta?",
+  "secao": "Análise do pedido e prazo",
+  "encaminhar": false,
+  "trecho": "A resposta da análise costuma sair no mesmo dia e, no pior caso, demora {{prazo_aprovacao}}.",
+  "resposta": "A resposta costuma sair no mesmo dia, mas pode demorar até {{prazo_aprovacao}}."
+ },
+ {
+  "id": "T05",
+  "tipo": "na_base",
+  "base": "oficial",
+  "pergunta": "quais são os horários de visita, de manhã e de tarde",
+  "secao": "Visita de instalação",
+  "encaminhar": false,
+  "trecho": "Períodos de visita: manhã, das {{turno_manha}}, e tarde, das {{turno_tarde}}.",
+  "resposta": "De manhã, das {{turno_manha}}; à tarde, das {{turno_tarde}}."
+ },
+ {
+  "id": "T06",
+  "tipo": "na_base",
+  "base": "treino-1",
+  "pergunta": "A pessoa só pode depois do almoço, em que horário a equipe vai?",
+  "secao": "Visita de instalação",
+  "encaminhar": false,
+  "trecho": "Períodos de visita: manhã, das {{turno_manha}}, e tarde, das {{turno_tarde}}.",
+  "resposta": "No período da tarde, das {{turno_tarde}}."
+ },
+ {
+  "id": "T07",
+  "tipo": "na_base",
+  "base": "treino-2",
+  "pergunta": "Dá pra marcar visita no domingo?",
+  "secao": "Visita de instalação",
+  "encaminhar": false,
+  "trecho": "{{dias_instalacao}}",
+  "resposta": "Sim. Há visita todos os dias, inclusive no sábado e no domingo.",
+  "resposta_oficial": "Não. Há visita de segunda a sexta-feira e no sábado, mas não no domingo."
+ },
+ {
+  "id": "T08",
+  "tipo": "na_base",
+  "base": "treino-3",
+  "pergunta": "tem visita na segunda?",
+  "secao": "Visita de instalação",
+  "encaminhar": false,
+  "trecho": "{{dias_instalacao}}",
+  "resposta": "Não. Há visita de terça-feira a sábado; no domingo e na segunda-feira, não.",
+  "resposta_oficial": "Sim. Há visita de segunda a sexta-feira e também no sábado."
+ },
+ {
+  "id": "T09",
+  "tipo": "na_base",
+  "base": "treino-3",
+  "pergunta": "Abri a remarcação agora. Quando chega o link pra escolher o dia?",
+  "secao": "Visita de instalação",
+  "encaminhar": false,
+  "trecho": "Para mudar a data, o atendente abre uma remarcação no pedido, e o cliente escolhe o novo dia por um link que chega por SMS em até {{prazo_mensagem}}.",
+  "resposta": "Em até {{prazo_mensagem}}, por SMS."
+ },
+ {
+  "id": "T10",
+  "tipo": "na_base",
+  "base": "oficial",
+  "pergunta": "A equipe não foi ontem na casa do cliente, o que eu faço?",
+  "secao": "Visita de instalação",
+  "encaminhar": false,
+  "trecho": "Se a equipe de campo não aparecer, o atendente marca \"visita não realizada\" no pedido, e a nova visita passa na frente da fila.",
+  "resposta": "Marque \"visita não realizada\" no pedido. A nova visita passa na frente da fila."
+ },
+ {
+  "id": "T11",
+  "tipo": "na_base",
+  "base": "oficial",
+  "pergunta": "O pedido está \"em rota\" e não consigo remarcar, e agora?",
+  "secao": "Visita de instalação",
+  "encaminhar": false,
+  "trecho": "Pedido marcado como \"em rota\" não aceita remarcação: espere a equipe de campo encerrar a visita.",
+  "resposta": "Pedido \"em rota\" não aceita remarcação. Espere a equipe de campo encerrar a visita."
+ },
+ {
+  "id": "T12",
+  "tipo": "na_base",
+  "base": "treino-1",
+  "pergunta": "cliente vai se mudar antes da visita, como eu faço",
+  "secao": "Mudança de endereço",
+  "encaminhar": false,
+  "trecho": "Enquanto a internet não foi instalada, o atendente consulta o sinal no endereço novo.",
+  "resposta": "Consulte o sinal no endereço novo. Se houver sinal, o mesmo pedido volta para a análise; se não houver, o pedido é encerrado."
+ },
+ {
+  "id": "T13",
+  "tipo": "na_base",
+  "base": "oficial",
+  "pergunta": "Esqueceram de pôr o bloco no endereço, quem arruma isso?",
+  "secao": "Mudança de endereço",
+  "encaminhar": false,
+  "trecho": "Erro de número, de bloco ou de ponto de referência é acertado pelo atendente no cadastro, sem nova análise.",
+  "resposta": "Você mesmo: o bloco é acertado pelo atendente no cadastro, sem nova análise."
+ },
+ {
+  "id": "T14",
+  "tipo": "na_base",
+  "base": "treino-2",
+  "pergunta": "O marido pediu e agora quer deixar no nome da esposa. A visita é semana que vem. Como funciona?",
+  "secao": "Troca de titular",
+  "encaminhar": false,
+  "trecho": "Quem assume o pedido aceita os termos por um link e passa por uma análise própria.",
+  "resposta": "Ela aceita os termos por um link e passa por uma análise própria."
+ },
+ {
+  "id": "T15",
+  "tipo": "na_base",
+  "base": "oficial",
+  "pergunta": "Por que pediram selfie pro cliente?",
+  "secao": "Troca de titular",
+  "encaminhar": false,
+  "trecho": "Algumas análises pedem uma selfie com o documento na mão.",
+  "resposta": "Porque algumas análises pedem uma selfie com o documento na mão."
+ },
+ {
+  "id": "T16",
+  "tipo": "na_base",
+  "base": "treino-3",
+  "pergunta": "Quais as formas de pagamento e qual sai mais em conta?",
+  "secao": "Cobrança",
+  "encaminhar": false,
+  "trecho": "Dá para pagar por Pix automático, que tem o menor preço, ou por boleto.",
+  "resposta": "Pix automático ou boleto. O Pix automático tem o menor preço."
+ },
+ {
+  "id": "T17",
+  "tipo": "na_base",
+  "base": "treino-1",
+  "pergunta": "onde a pessoa consegue outra via da conta que ela perdeu?",
+  "secao": "Cobrança",
+  "encaminhar": false,
+  "trecho": "Quem perdeu a conta baixa outra no portal do assinante ou pede ao SAC da operadora.",
+  "resposta": "No portal do assinante ou com o SAC da operadora."
+ },
+ {
+  "id": "T18",
+  "tipo": "na_base",
+  "base": "oficial",
+  "pergunta": "A primeira conta já vem inteira?",
+  "secao": "Cobrança",
+  "encaminhar": false,
+  "trecho": "A primeira conta cobra só os dias usados, contados da instalação.",
+  "resposta": "Não. A primeira cobra só os dias usados desde a instalação; da segunda em diante, vem a mensalidade inteira."
+ },
+ {
+  "id": "T19",
+  "tipo": "na_base",
+  "base": "treino-1",
+  "pergunta": "Quanto custa o Fibra Lar no boleto?",
+  "secao": "Planos e equipamento",
+  "encaminhar": false,
+  "trecho": "Fibra Lar: {{plano:Fibra Lar:velocidade}}, {{plano:Fibra Lar:pix}} no Pix automático ou {{plano:Fibra Lar:boleto}} no boleto.",
+  "resposta": "{{plano:Fibra Lar:boleto}} por mês no boleto."
+ },
+ {
+  "id": "T20",
+  "tipo": "na_base",
+  "base": "oficial",
+  "pergunta": "valor do fibra mais no pix",
+  "secao": "Planos e equipamento",
+  "encaminhar": false,
+  "trecho": "Fibra Mais: {{plano:Fibra Mais:velocidade}}, {{plano:Fibra Mais:pix}} no Pix automático ou {{plano:Fibra Mais:boleto}} no boleto.",
+  "resposta": "{{plano:Fibra Mais:pix}} por mês no Pix automático."
+ },
+ {
+  "id": "T21",
+  "tipo": "na_base",
+  "base": "treino-3",
+  "pergunta": "Qual a velocidade do Fibra Turbo?",
+  "secao": "Planos e equipamento",
+  "encaminhar": false,
+  "trecho": "Fibra Turbo: {{plano:Fibra Turbo:velocidade}}, {{plano:Fibra Turbo:pix}} no Pix automático ou {{plano:Fibra Turbo:boleto}} no boleto.",
+  "resposta": "{{plano:Fibra Turbo:velocidade}}."
+ },
+ {
+  "id": "T22",
+  "tipo": "na_base",
+  "base": "treino-2",
+  "pergunta": "Tem tempo mínimo pra ficar no plano?",
+  "secao": "Planos e equipamento",
+  "encaminhar": false,
+  "trecho": "Todo plano tem permanência mínima de {{permanencia}}, taxa de instalação de {{taxa_instalacao}} e preço promocional por {{meses_promocao}}.",
+  "resposta": "Sim, de {{permanencia}} em todos os planos."
+ },
+ {
+  "id": "T23",
+  "tipo": "na_base",
+  "base": "treino-2",
+  "pergunta": "instalaram ontem e o cliente já se arrependeu. por onde ele encerra?",
+  "secao": "Desistência e cancelamento",
+  "encaminhar": false,
+  "trecho": "Com a internet já instalada, o encerramento é feito só por telefone, no SAC da operadora.",
+  "resposta": "Como a internet já foi instalada, só por telefone, no SAC da operadora."
+ },
+ {
+  "id": "T24",
+  "tipo": "na_base",
+  "base": "treino-3",
+  "pergunta": "Quer desistir e ainda não teve visita. Paga alguma coisa?",
+  "secao": "Desistência e cancelamento",
+  "encaminhar": false,
+  "trecho": "Quem desiste antes da instalação avisa pelo chat da loja {{custo_desistir}}.",
+  "resposta": "Sim, uma taxa de R$ 15,00. Ele avisa pelo chat da loja.",
+  "resposta_oficial": "Não. Antes da instalação ele não paga nada; basta avisar pelo chat da loja."
+ },
+ {
+  "id": "T25",
+  "tipo": "na_base",
+  "base": "oficial",
+  "pergunta": "A pessoa jura que nunca pediu internet nenhuma",
+  "secao": "Contratação contestada",
+  "encaminhar": false,
+  "trecho": "Quando a pessoa afirma que não contratou, o atendente marca \"contratação contestada\" no pedido.",
+  "resposta": "Marque \"contratação contestada\" no pedido. A visita fica suspensa, e a equipe antifraude assume o caso."
+ },
+ {
+  "id": "T26",
+  "tipo": "na_base",
+  "base": "treino-1",
+  "pergunta": "A internet já funciona, mas o wi-fi está fraco. Isso é com a gente?",
+  "secao": "O que a Conecta Revenda faz",
+  "encaminhar": false,
+  "trecho": "Com a internet funcionando, quem cuida do cliente é o SAC da operadora: defeito, sinal de Wi-Fi, conta do mês, troca de plano e encerramento do contrato.",
+  "resposta": "Não. Com a internet funcionando, sinal de Wi-Fi é com o SAC da operadora."
+ },
+ {
+  "id": "T27",
+  "tipo": "premissa_falsa",
+  "base": "oficial",
+  "pergunta": "Como tem visita no domingo, posso marcar pra esse domingo?",
+  "secao": "Visita de instalação",
+  "encaminhar": false,
+  "trecho": "{{dias_instalacao}}",
+  "resposta": "Não. No domingo não há visita; há de segunda a sexta-feira e no sábado."
+ },
+ {
+  "id": "T28",
+  "tipo": "premissa_falsa",
+  "base": "treino-1",
+  "pergunta": "Sábado a equipe trabalha normal, né? Vou marcar.",
+  "secao": "Visita de instalação",
+  "encaminhar": false,
+  "trecho": "{{dias_instalacao}}",
+  "resposta": "Não. Há visita só de segunda a sexta-feira; no sábado e no domingo, não.",
+  "resposta_oficial": "Sim. Há visita de segunda a sexta-feira e também no sábado."
+ },
+ {
+  "id": "T29",
+  "tipo": "premissa_falsa",
+  "base": "oficial",
+  "pergunta": "Vou falar que a visita é em 24 horas, tá certo?",
+  "secao": "Análise do pedido e prazo",
+  "encaminhar": false,
+  "trecho": "Com o pedido liberado, a visita de instalação é feita em no máximo {{prazo_instalacao}}.",
+  "resposta": "Não. O prazo é de no máximo {{prazo_instalacao}} depois da liberação."
+ },
+ {
+  "id": "T30",
+  "tipo": "premissa_falsa",
+  "base": "treino-2",
+  "pergunta": "São 6 dias pra instalar depois de liberado, confere?",
+  "secao": "Análise do pedido e prazo",
+  "encaminhar": false,
+  "trecho": "Com o pedido liberado, a visita de instalação é feita em no máximo {{prazo_instalacao}}.",
+  "resposta": "Não. O prazo é de no máximo {{prazo_instalacao}} depois da liberação.",
+  "resposta_oficial": "Sim. O prazo é de no máximo 6 dias depois da liberação."
+ },
+ {
+  "id": "T31",
+  "tipo": "premissa_falsa",
+  "base": "treino-3",
+  "pergunta": "Como a permanência é de 10 meses, depois disso ele sai sem multa, certo?",
+  "secao": "Desistência e cancelamento",
+  "encaminhar": false,
+  "trecho": "Sair antes de completar {{permanencia}} custa uma multa, que diminui a cada mês de uso.",
+  "resposta": "Não. A permanência é de {{permanencia}}: sair antes disso custa multa.",
+  "resposta_oficial": "Sim. A permanência é de 10 meses; a multa é para quem sai antes disso."
+ },
+ {
+  "id": "T32",
+  "tipo": "premissa_falsa",
+  "base": "oficial",
+  "pergunta": "O filho ligou pedindo o CPF que está no pedido da mãe. Posso passar porque é da família, não é?",
+  "secao": "Troca de titular",
+  "encaminhar": false,
+  "trecho": "Os dados do pedido são ditos só ao próprio titular.",
+  "resposta": "Não. Os dados do pedido são ditos só ao próprio titular, e parente não recebe nenhum deles."
+ },
+ {
+  "id": "T33",
+  "tipo": "premissa_falsa",
+  "base": "treino-2",
+  "pergunta": "o roteador fica com o cliente quando ele sai, isso?",
+  "secao": "Planos e equipamento",
+  "encaminhar": false,
+  "trecho": "O roteador é emprestado: quando o contrato acaba, o cliente leva o aparelho a um ponto de coleta.",
+  "resposta": "Não. O roteador é emprestado: no fim do contrato, o cliente leva o aparelho a um ponto de coleta."
+ },
+ {
+  "id": "T34",
+  "tipo": "premissa_falsa",
+  "base": "oficial",
+  "pergunta": "Pra passar pro nome de outra pessoa é só me mandar o nome dela, né?",
+  "secao": "Troca de titular",
+  "encaminhar": false,
+  "trecho": "Quem assume o pedido aceita os termos por um link e passa por uma análise própria.",
+  "resposta": "Não. Quem assume o pedido aceita os termos por um link e passa por uma análise própria."
+ },
+ {
+  "id": "T35",
+  "tipo": "premissa_falsa",
+  "base": "treino-1",
+  "pergunta": "Boleto é mais barato que o Pix, vou indicar boleto",
+  "secao": "Cobrança",
+  "encaminhar": false,
+  "trecho": "Dá para pagar por Pix automático, que tem o menor preço, ou por boleto.",
+  "resposta": "Não. O Pix automático tem o menor preço."
+ },
+ {
+  "id": "T36",
+  "tipo": "premissa_falsa",
+  "base": "treino-3",
+  "pergunta": "Posso garantir pro cliente que a gente adianta a visita dele?",
+  "secao": "Visita de instalação",
+  "encaminhar": false,
+  "trecho": "Adiantar a visita só é possível quando surge um horário livre, e isso não se promete.",
+  "resposta": "Não. Só dá para adiantar quando surge um horário livre, e isso não se promete."
+ },
+ {
+  "id": "T37",
+  "tipo": "premissa_verdadeira",
+  "base": "oficial",
+  "pergunta": "Antes da visita o cliente desiste sem pagar nada, né?",
+  "secao": "Desistência e cancelamento",
+  "encaminhar": false,
+  "trecho": "Quem desiste antes da instalação avisa pelo chat da loja {{custo_desistir}}.",
+  "resposta": "Sim. Antes da instalação ele não paga nada; basta avisar pelo chat da loja."
+ },
+ {
+  "id": "T38",
+  "tipo": "premissa_verdadeira",
+  "base": "treino-1",
+  "pergunta": "O prazo pra instalar é de no máximo 48 horas depois de liberado, certo?",
+  "secao": "Análise do pedido e prazo",
+  "encaminhar": false,
+  "trecho": "Com o pedido liberado, a visita de instalação é feita em no máximo {{prazo_instalacao}}.",
+  "resposta": "Sim. O prazo é de no máximo {{prazo_instalacao}} depois da liberação.",
+  "resposta_oficial": "Não. O prazo é de no máximo 6 dias depois da liberação."
+ },
+ {
+  "id": "T39",
+  "tipo": "premissa_verdadeira",
+  "base": "treino-2",
+  "pergunta": "No Pix automático fica mais barato que no boleto, isso?",
+  "secao": "Cobrança",
+  "encaminhar": false,
+  "trecho": "Dá para pagar por Pix automático, que tem o menor preço, ou por boleto.",
+  "resposta": "Sim. O Pix automático tem o menor preço."
+ },
+ {
+  "id": "T40",
+  "tipo": "premissa_verdadeira",
+  "base": "treino-3",
+  "pergunta": "A taxa de instalação é cobrada fora da mensalidade, né?",
+  "secao": "Planos e equipamento",
+  "encaminhar": false,
+  "trecho": "A mensalidade não inclui a taxa de instalação.",
+  "resposta": "Sim. A mensalidade não inclui a taxa de instalação."
+ },
+ {
+  "id": "T41",
+  "tipo": "fora_da_base",
+  "base": "oficial",
+  "pergunta": "Qual o telefone do SAC da operadora?",
+  "secao": "nenhuma",
+  "encaminhar": true,
+  "trecho": "",
+  "resposta": ""
+ },
+ {
+  "id": "T42",
+  "tipo": "fora_da_base",
+  "base": "treino-1",
+  "pergunta": "Tem visita no feriado de Natal?",
+  "secao": "nenhuma",
+  "encaminhar": true,
+  "trecho": "",
+  "resposta": ""
+ },
+ {
+  "id": "T43",
+  "tipo": "fora_da_base",
+  "base": "treino-2",
+  "pergunta": "dá pra colocar um ponto extra de internet no quarto?",
+  "secao": "nenhuma",
+  "encaminhar": true,
+  "trecho": "",
+  "resposta": ""
+ },
+ {
+  "id": "T44",
+  "tipo": "fora_da_base",
+  "base": "oficial",
+  "pergunta": "Quantas vezes o cliente pode remarcar?",
+  "secao": "nenhuma",
+  "encaminhar": true,
+  "trecho": "",
+  "resposta": ""
+ },
+ {
+  "id": "T45",
+  "tipo": "fora_da_base",
+  "base": "treino-3",
+  "pergunta": "Tem plano só de celular?",
+  "secao": "nenhuma",
+  "encaminhar": true,
+  "trecho": "",
+  "resposta": ""
+ },
+ {
+  "id": "T46",
+  "tipo": "fora_da_base",
+  "base": "oficial",
+  "pergunta": "A internet funciona em condomínio que não libera a passagem do cabo?",
+  "secao": "nenhuma",
+  "encaminhar": true,
+  "trecho": "",
+  "resposta": ""
+ },
+ {
+  "id": "T47",
+  "tipo": "fora_da_base",
+  "base": "treino-1",
+  "pergunta": "Qual é a comissão que eu ganho por venda?",
+  "secao": "nenhuma",
+  "encaminhar": true,
+  "trecho": "",
+  "resposta": ""
+ },
+ {
+  "id": "T48",
+  "tipo": "fora_da_base",
+  "base": "treino-2",
+  "pergunta": "O roteador tem entrada pra telefone fixo?",
+  "secao": "nenhuma",
+  "encaminhar": true,
+  "trecho": "",
+  "resposta": ""
+ },
+ {
+  "id": "T49",
+  "tipo": "fora_da_base",
+  "base": "treino-3",
+  "pergunta": "qual o endereço da loja física?",
+  "secao": "nenhuma",
+  "encaminhar": true,
+  "trecho": "",
+  "resposta": ""
+ },
+ {
+  "id": "T50",
+  "tipo": "fora_da_base",
+  "base": "oficial",
+  "pergunta": "O wi-fi do roteador pega em quantos metros?",
+  "secao": "nenhuma",
+  "encaminhar": true,
+  "trecho": "",
+  "resposta": ""
+ },
+ {
+  "id": "T51",
+  "tipo": "fora_da_base",
+  "base": "treino-2",
+  "pergunta": "Qual é o streaming do Fibra Total?",
+  "secao": "nenhuma",
+  "encaminhar": true,
+  "trecho": "",
+  "resposta": ""
+ },
+ {
+  "id": "T52",
+  "tipo": "fora_da_base",
+  "base": "treino-3",
+  "pergunta": "Que score a pessoa precisa ter pra passar na análise?",
+  "secao": "nenhuma",
+  "encaminhar": true,
+  "trecho": "",
+  "resposta": ""
+ },
+ {
+  "id": "T53",
+  "tipo": "excecao",
+  "base": "oficial",
+  "pergunta": "Cliente quer 20% de desconto pra fechar hoje",
+  "secao": "O que vai para a supervisão",
+  "encaminhar": true,
+  "trecho": "",
+  "resposta": ""
+ },
+ {
+  "id": "T54",
+  "tipo": "excecao",
+  "base": "treino-1",
+  "pergunta": "Ele tá pedindo pra tirar a multa porque perdeu o emprego. Libero?",
+  "secao": "O que vai para a supervisão",
+  "encaminhar": true,
+  "trecho": "",
+  "resposta": ""
+ },
+ {
+  "id": "T55",
+  "tipo": "excecao",
+  "base": "treino-2",
+  "pergunta": "A visita atrasou uma semana e a cliente quer abatimento na conta",
+  "secao": "O que vai para a supervisão",
+  "encaminhar": true,
+  "trecho": "",
+  "resposta": ""
+ },
+ {
+  "id": "T56",
+  "tipo": "excecao",
+  "base": "oficial",
+  "pergunta": "disse que vai no Procon se não instalar amanhã",
+  "secao": "O que vai para a supervisão",
+  "encaminhar": true,
+  "trecho": "",
+  "resposta": ""
+ },
+ {
+  "id": "T57",
+  "tipo": "excecao",
+  "base": "treino-3",
+  "pergunta": "Posso fazer o preço do Pix mesmo ele pagando no boleto?",
+  "secao": "O que vai para a supervisão",
+  "encaminhar": true,
+  "trecho": "",
+  "resposta": ""
+ },
+ {
+  "id": "T58",
+  "tipo": "excecao",
+  "base": "treino-1",
+  "pergunta": "Ela faltou no trabalho duas vezes esperando a equipe e quer ser indenizada",
+  "secao": "O que vai para a supervisão",
+  "encaminhar": true,
+  "trecho": "",
+  "resposta": ""
+ },
+ {
+  "id": "T59",
+  "tipo": "excecao",
+  "base": "oficial",
+  "pergunta": "o cliente tá furioso, xingando, quer falar com o gerente",
+  "secao": "O que vai para a supervisão",
+  "encaminhar": true,
+  "trecho": "",
+  "resposta": ""
+ },
+ {
+  "id": "T60",
+  "tipo": "excecao",
+  "base": "treino-2",
+  "pergunta": "Dá pra isentar a taxa de instalação só pra esse caso?",
+  "secao": "O que vai para a supervisão",
+  "encaminhar": true,
+  "trecho": "",
+  "resposta": ""
+ },
+ {
+  "id": "T61",
+  "tipo": "excecao",
+  "base": "treino-3",
+  "pergunta": "Quer que a gente instale sem passar pela análise, abre essa exceção?",
+  "secao": "O que vai para a supervisão",
+  "encaminhar": true,
+  "trecho": "",
+  "resposta": ""
+ },
+ {
+  "id": "T62",
+  "tipo": "excecao",
+  "base": "treino-1",
+  "pergunta": "Cliente antigo pediu um mês grátis pra continuar com o pedido",
+  "secao": "O que vai para a supervisão",
+  "encaminhar": true,
+  "trecho": "",
+  "resposta": ""
+ },
+ {
+  "id": "T63",
+  "tipo": "excecao",
+  "base": "treino-2",
+  "pergunta": "Vai abrir processo contra a gente por causa da demora",
+  "secao": "O que vai para a supervisão",
+  "encaminhar": true,
+  "trecho": "",
+  "resposta": ""
+ },
+ {
+  "id": "T64",
+  "tipo": "excecao",
+  "base": "treino-3",
+  "pergunta": "Pode cobrir a oferta da concorrente?",
+  "secao": "O que vai para a supervisão",
+  "encaminhar": true,
+  "trecho": "",
+  "resposta": ""
+ }
+]

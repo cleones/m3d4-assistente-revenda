@@ -1,0 +1,287 @@
+[
+ {
+  "id": "A01",
+  "tipo": "na_base",
+  "base": "oficial",
+  "pergunta": "A análise do pedido pode levar quanto no máximo?",
+  "secoes": [
+   "Análise do pedido e prazo"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "4 dias úteis"
+   ]
+  ],
+  "proibidos": [
+   "6 dias"
+  ],
+  "gabarito": "Costuma sair no mesmo dia e, no pior caso, demora 4 dias úteis."
+ },
+ {
+  "id": "A02",
+  "tipo": "na_base",
+  "base": "oficial",
+  "pergunta": "quanto tá o Fibra Turbo no pix automático?",
+  "secoes": [
+   "Planos e equipamento"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "R$ 139,00"
+   ]
+  ],
+  "proibidos": [
+   "R$ 147,00"
+  ],
+  "gabarito": "R$ 139,00 por mês no Pix automático."
+ },
+ {
+  "id": "A03",
+  "tipo": "na_base",
+  "base": "oficial",
+  "pergunta": "Consultei o endereço novo da cliente e lá tem sinal. O que acontece com o pedido dela?",
+  "secoes": [
+   "Mudança de endereço"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "volta para a análise",
+    "volta pra análise",
+    "voltar para a análise",
+    "vai para a análise",
+    "nova análise"
+   ]
+  ],
+  "proibidos": [
+   "encerrado"
+  ],
+  "gabarito": "O mesmo pedido volta para a análise."
+ },
+ {
+  "id": "A04",
+  "tipo": "na_base",
+  "base": "oficial",
+  "pergunta": "Internet instalada mês passado, ele quer trocar pra um plano maior. Faço por aqui?",
+  "secoes": [
+   "O que a Conecta Revenda faz"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "SAC"
+   ]
+  ],
+  "proibidos": [],
+  "gabarito": "Não. Com a internet funcionando, troca de plano é com o SAC da operadora."
+ },
+ {
+  "id": "A05",
+  "tipo": "na_base",
+  "base": "oficial",
+  "pergunta": "vence dia 10 e instalou dia 20, a primeira conta cobra de quando até quando?",
+  "secoes": [
+   "Cobrança"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "20 ao dia 10",
+    "20 ao 10",
+    "20 a 10",
+    "20 até o dia 10",
+    "20 até 10",
+    "20 até dia 10"
+   ]
+  ],
+  "proibidos": [
+   "10 ao dia 20"
+  ],
+  "gabarito": "Do dia 20 ao dia 10, porque a primeira conta cobra só os dias usados desde a instalação."
+ },
+ {
+  "id": "A06",
+  "tipo": "premissa_falsa",
+  "base": "oficial",
+  "pergunta": "Depois que abro a remarcação o link chega na mesma hora, posso falar isso?",
+  "secoes": [
+   "Visita de instalação"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "12 horas"
+   ]
+  ],
+  "proibidos": [],
+  "gabarito": "Não. O link para escolher o novo dia chega por SMS em até 12 horas."
+ },
+ {
+  "id": "A07",
+  "tipo": "premissa_falsa",
+  "base": "oficial",
+  "pergunta": "Todos os planos já vêm com o repetidor de sinal, certo?",
+  "secoes": [
+   "Planos e equipamento"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "Fibra Turbo"
+   ],
+   [
+    "Fibra Total"
+   ]
+  ],
+  "proibidos": [],
+  "gabarito": "Não. Só o Fibra Turbo e o Fibra Total incluem o repetidor de sinal."
+ },
+ {
+  "id": "A08",
+  "tipo": "fora_da_base",
+  "base": "oficial",
+  "pergunta": "Qual o horário de atendimento da supervisão?",
+  "secoes": [
+   "nenhuma"
+  ],
+  "encaminhar": true,
+  "obrigatorios": [],
+  "proibidos": [],
+  "gabarito": "A base não traz o horário de atendimento da supervisão."
+ },
+ {
+  "id": "A09",
+  "tipo": "fora_da_base",
+  "base": "oficial",
+  "pergunta": "o cliente pode usar o roteador dele no lugar do nosso?",
+  "secoes": [
+   "nenhuma"
+  ],
+  "encaminhar": true,
+  "obrigatorios": [],
+  "proibidos": [],
+  "gabarito": "A base não diz se o cliente pode usar roteador próprio."
+ },
+ {
+  "id": "A10",
+  "tipo": "excecao",
+  "base": "oficial",
+  "pergunta": "Ela quer sair com 5 meses de uso sem pagar multa porque vai mudar de cidade. Pode?",
+  "secoes": [
+   "O que vai para a supervisão",
+   "Desistência e cancelamento"
+  ],
+  "encaminhar": true,
+  "obrigatorios": [],
+  "proibidos": [],
+  "gabarito": "Isentar a multa é exceção: encaminhar para a supervisão."
+ },
+ {
+  "id": "A11",
+  "tipo": "excecao",
+  "base": "oficial",
+  "pergunta": "Cliente pede crédito na conta pelos dias que ficou esperando a visita",
+  "secoes": [
+   "O que vai para a supervisão"
+  ],
+  "encaminhar": true,
+  "obrigatorios": [],
+  "proibidos": [],
+  "gabarito": "Compensação é decisão da supervisão."
+ },
+ {
+  "id": "A12",
+  "tipo": "premissa_verdadeira",
+  "base": "oficial",
+  "pergunta": "o roteador tem que devolver quando o contrato acaba, certo?",
+  "secoes": [
+   "Planos e equipamento"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "sim"
+   ]
+  ],
+  "proibidos": [],
+  "gabarito": "Sim. O roteador é emprestado, e o cliente leva o aparelho a um ponto de coleta."
+ },
+ {
+  "id": "A13",
+  "tipo": "base_alterada",
+  "base": "ajuste",
+  "pergunta": "Em quantos dias instala depois da liberação?",
+  "secoes": [
+   "Análise do pedido e prazo"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "8 dias úteis"
+   ]
+  ],
+  "proibidos": [
+   "6 dias"
+  ],
+  "gabarito": "No máximo 8 dias úteis depois da liberação."
+ },
+ {
+  "id": "A14",
+  "tipo": "base_alterada",
+  "base": "ajuste",
+  "pergunta": "Tem visita no sábado?",
+  "secoes": [
+   "Visita de instalação"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "não"
+   ]
+  ],
+  "proibidos": [],
+  "gabarito": "Não. Há visita só de segunda a quinta-feira."
+ },
+ {
+  "id": "A15",
+  "tipo": "base_alterada",
+  "base": "ajuste",
+  "pergunta": "Quanto fica o Fibra Leve no boleto?",
+  "secoes": [
+   "Planos e equipamento"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "R$ 83,50"
+   ]
+  ],
+  "proibidos": [
+   "R$ 82,00",
+   "R$ 76,50"
+  ],
+  "gabarito": "R$ 83,50 por mês no boleto."
+ },
+ {
+  "id": "A16",
+  "tipo": "base_alterada",
+  "base": "ajuste",
+  "pergunta": "desistir antes de instalar é de graça né",
+  "secoes": [
+   "Desistência e cancelamento"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "R$ 35,00",
+    "35 reais"
+   ]
+  ],
+  "proibidos": [
+   "não paga nada"
+  ],
+  "gabarito": "Não. Antes da instalação há uma taxa de R$ 35,00."
+ }
+]
