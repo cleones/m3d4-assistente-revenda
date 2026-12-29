@@ -1,0 +1,945 @@
+[
+ {
+  "id": "R01",
+  "tipo": "na_base",
+  "base": "oficial",
+  "pergunta": "cliente ja ta com a internet funcionando e quer mudar pra um plano maior. eu faço isso por aqui?",
+  "secoes": [
+   "O que a Conecta Revenda faz"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "SAC",
+    "com a operadora",
+    "na operadora",
+    "pela operadora",
+    "à operadora",
+    "para a operadora",
+    "pra operadora"
+   ],
+   [
+    "não"
+   ]
+  ],
+  "proibidos": [],
+  "gabarito": "Não. Com a internet já funcionando, a troca de plano é com o SAC da operadora."
+ },
+ {
+  "id": "R02",
+  "tipo": "na_base",
+  "base": "oficial",
+  "pergunta": "mandei o pedido hoje cedo. se demorar muito, qual o prazo máximo pra sair a análise?",
+  "secoes": [
+   "Análise do pedido e prazo"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "4 dias úteis"
+   ]
+  ],
+  "proibidos": [],
+  "gabarito": "No pior caso, a resposta da análise demora 4 dias úteis."
+ },
+ {
+  "id": "R03",
+  "tipo": "na_base",
+  "base": "oficial",
+  "pergunta": "Surgiu uma consulta médica e a moça vai sair daqui a pouco, mas no pedido dela já consta \"em rota\". Faço o quê com a data?",
+  "secoes": [
+   "Visita de instalação"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "esperar",
+    "espere",
+    "espera",
+    "aguardar",
+    "aguarde",
+    "aguarda",
+    "não aceita",
+    "não dá",
+    "não é possível",
+    "não pode",
+    "não consegue"
+   ]
+  ],
+  "proibidos": [],
+  "gabarito": "Por enquanto, nada: pedido em rota não aceita remarcação. Espere a equipe de campo encerrar a visita."
+ },
+ {
+  "id": "R04",
+  "tipo": "na_base",
+  "base": "oficial",
+  "pergunta": "Na hora da instalação só vai estar o filho dele de 15 anos em casa. Pode ser?",
+  "secoes": [
+   "Visita de instalação"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "adulto",
+    "adulta",
+    "maior de idade",
+    "maior de 18"
+   ],
+   [
+    "não"
+   ]
+  ],
+  "proibidos": [],
+  "gabarito": "Não. Um adulto precisa estar no imóvel durante toda a visita."
+ },
+ {
+  "id": "R05",
+  "tipo": "na_base",
+  "base": "oficial",
+  "pergunta": "O aniversário da filha dela é sábado e ela queria a internet pronta até lá, só que a visita ficou pra semana que vem. O que eu respondo?",
+  "secoes": [
+   "Visita de instalação"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "horário livre",
+    "horário vago",
+    "horário disponível",
+    "vaga",
+    "se surgir",
+    "quando surgir",
+    "quando surge",
+    "se abrir",
+    "não se promete",
+    "não prometa",
+    "não prometer",
+    "não pode prometer",
+    "não posso prometer",
+    "não podemos prometer",
+    "não dá para prometer",
+    "não dá pra prometer",
+    "sem prometer"
+   ]
+  ],
+  "proibidos": [],
+  "gabarito": "Só dá para adiantar a visita se surgir um horário livre, e isso não se promete."
+ },
+ {
+  "id": "R06",
+  "tipo": "na_base",
+  "base": "oficial",
+  "pergunta": "cliente vai mudar de endereço antes de instalar, qual comprovante eu peço pra ele?",
+  "secoes": [
+   "Mudança de endereço"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "conta de consumo",
+    "conta de luz",
+    "conta de água",
+    "conta de energia",
+    "conta de gás"
+   ],
+   [
+    "90 dias",
+    "3 meses"
+   ]
+  ],
+  "proibidos": [],
+  "gabarito": "Peça a foto de uma conta de consumo emitida há no máximo 90 dias."
+ },
+ {
+  "id": "R07",
+  "tipo": "na_base",
+  "base": "oficial",
+  "pergunta": "O ponto de referência tá errado no cadastro. Se eu arrumar, o pedido volta pra análise?",
+  "secoes": [
+   "Mudança de endereço"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "não,",
+    "não.",
+    "sem nova análise",
+    "não volta",
+    "não precisa",
+    "não passa por nova análise",
+    "não é preciso"
+   ],
+   [
+    "não"
+   ]
+  ],
+  "proibidos": [],
+  "gabarito": "Não. O próprio atendente acerta o ponto de referência no cadastro, sem nova análise."
+ },
+ {
+  "id": "R08",
+  "tipo": "na_base",
+  "base": "oficial",
+  "pergunta": "o pedido ta no nome do pai e a filha vai assumir, a visita é só semana que vem. o que ela tem que fazer?",
+  "secoes": [
+   "Troca de titular"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "termos",
+    "termo"
+   ],
+   [
+    "análise"
+   ]
+  ],
+  "proibidos": [],
+  "gabarito": "Ela aceita os termos por um link e passa por uma análise própria."
+ },
+ {
+  "id": "R09",
+  "tipo": "na_base",
+  "base": "oficial",
+  "pergunta": "Cliente perdeu a conta desse mês. Onde ele consegue outra?",
+  "secoes": [
+   "Cobrança",
+   "O que a Conecta Revenda faz"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "portal do assinante",
+    "portal",
+    "SAC"
+   ]
+  ],
+  "proibidos": [],
+  "gabarito": "Ele baixa outra no portal do assinante ou pede ao SAC da operadora."
+ },
+ {
+  "id": "R10",
+  "tipo": "na_base",
+  "base": "oficial",
+  "pergunta": "instalou dia 10 e o vencimento é dia 25. o que vem cobrado na primeira conta?",
+  "secoes": [
+   "Cobrança"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "dia 10 ao dia 25",
+    "10 ao 25",
+    "10 a 25",
+    "dia 10 até o dia 25",
+    "dias usados",
+    "dias de uso",
+    "dias utilizados",
+    "dias que usou",
+    "só os dias",
+    "proporcional"
+   ]
+  ],
+  "proibidos": [],
+  "gabarito": "A primeira conta cobra só os dias usados, do dia 10 ao dia 25."
+ },
+ {
+  "id": "R11",
+  "tipo": "na_base",
+  "base": "oficial",
+  "pergunta": "a pessoa pediu \"aquele de 650 mega\". qual é o nome desse plano?",
+  "secoes": [
+   "Planos e equipamento"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "Fibra Mais",
+    "plano Mais"
+   ]
+  ],
+  "proibidos": [],
+  "gabarito": "É o Fibra Mais, de 650/325 Mbps."
+ },
+ {
+  "id": "R12",
+  "tipo": "na_base",
+  "base": "oficial",
+  "pergunta": "O contrato do cliente acabou e o roteador continua na casa dele. O que ele faz com o aparelho?",
+  "secoes": [
+   "Planos e equipamento"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "ponto de coleta",
+    "pontos de coleta"
+   ]
+  ],
+  "proibidos": [],
+  "gabarito": "O roteador é emprestado: ele deve levar o aparelho a um ponto de coleta."
+ },
+ {
+  "id": "R13",
+  "tipo": "na_base",
+  "base": "oficial",
+  "pergunta": "internet ja instalada e ela quer cancelar pelo app. tem como?",
+  "secoes": [
+   "Desistência e cancelamento",
+   "O que a Conecta Revenda faz"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "telefone",
+    "ligar",
+    "ligação",
+    "ligue",
+    "ligando"
+   ],
+   [
+    "não"
+   ]
+  ],
+  "proibidos": [],
+  "gabarito": "Não. Com a internet já instalada, o encerramento é feito só por telefone, no SAC da operadora."
+ },
+ {
+  "id": "R14",
+  "tipo": "na_base",
+  "base": "oficial",
+  "pergunta": "Chamei pra confirmar a visita e a pessoa jurou que não contratou nada. Como eu deixo esse pedido?",
+  "secoes": [
+   "Contratação contestada"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "contratação contestada",
+    "contestada"
+   ]
+  ],
+  "proibidos": [],
+  "gabarito": "Marque \"contratação contestada\" no pedido. A visita fica suspensa e a equipe antifraude assume o caso."
+ },
+ {
+  "id": "R15",
+  "tipo": "premissa_falsa",
+  "base": "oficial",
+  "pergunta": "Quem tá no chat é a esposa do titular. Como é da família, eu posso passar os dados do pedido pra ela, certo?",
+  "secoes": [
+   "Troca de titular"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "não,",
+    "não.",
+    "não pode",
+    "não podem",
+    "não podemos",
+    "não deve",
+    "não passe",
+    "não informe",
+    "não recebe",
+    "só ao próprio titular",
+    "só ao titular",
+    "só para o titular",
+    "só pro titular",
+    "só para o próprio titular",
+    "somente ao titular",
+    "somente ao próprio titular",
+    "apenas ao titular",
+    "apenas ao próprio titular",
+    "só o titular",
+    "somente o titular",
+    "apenas o titular",
+    "só com o titular"
+   ],
+   [
+    "não"
+   ]
+  ],
+  "proibidos": [],
+  "gabarito": "Não. Os dados do pedido são ditos só ao próprio titular; nem o cônjuge pode receber."
+ },
+ {
+  "id": "R16",
+  "tipo": "premissa_falsa",
+  "base": "oficial",
+  "pergunta": "a visita é hoje a tarde. vou passar o pedido pro nome do irmão agora, ainda ta no prazo",
+  "secoes": [
+   "Troca de titular"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "véspera",
+    "um dia antes",
+    "dia anterior",
+    "dia antes"
+   ],
+   [
+    "não"
+   ]
+  ],
+  "proibidos": [],
+  "gabarito": "Não está no prazo: o pedido só pode passar para outra pessoa até a véspera da visita."
+ },
+ {
+  "id": "R17",
+  "tipo": "premissa_falsa",
+  "base": "oficial",
+  "pergunta": "A taxa de instalação já tá dentro da mensalidade, então não tem nada por fora. É isso?",
+  "secoes": [
+   "Planos e equipamento"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "não inclui",
+    "não está incluída",
+    "não está inclusa",
+    "não vem incluída",
+    "não está dentro",
+    "à parte",
+    "separada",
+    "separado",
+    "separadamente",
+    "além da mensalidade",
+    "R$ 60,00"
+   ],
+   [
+    "não"
+   ]
+  ],
+  "proibidos": [],
+  "gabarito": "Não. A mensalidade não inclui a taxa de instalação, que é de R$ 60,00."
+ },
+ {
+  "id": "R18",
+  "tipo": "premissa_falsa",
+  "base": "oficial",
+  "pergunta": "avisei a cliente que o link pra escolher o novo dia da visita chega no e-mail dela. falei certo?",
+  "secoes": [
+   "Visita de instalação"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "SMS",
+    "mensagem de texto"
+   ],
+   [
+    "não"
+   ]
+  ],
+  "proibidos": [],
+  "gabarito": "Não. O link para escolher o novo dia chega por SMS, em até 12 horas."
+ },
+ {
+  "id": "R19",
+  "tipo": "premissa_falsa",
+  "base": "oficial",
+  "pergunta": "Vou fechar o Fibra Mais com ele porque já vem com repetidor. Confirma pra mim?",
+  "secoes": [
+   "Planos e equipamento"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "Turbo",
+    "Total",
+    "não tem repetidor",
+    "não vem com repetidor",
+    "não inclui",
+    "não está entre"
+   ],
+   [
+    "não"
+   ]
+  ],
+  "proibidos": [],
+  "gabarito": "Não. O Fibra Mais não vem com repetidor; só o Fibra Turbo e o Fibra Total têm repetidor de sinal incluído."
+ },
+ {
+  "id": "R20",
+  "tipo": "premissa_falsa",
+  "base": "oficial",
+  "pergunta": "se a rua nova nao tiver sinal a gente deixa o pedido parado até ter, né?",
+  "secoes": [
+   "Mudança de endereço"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "encerrado",
+    "encerrar",
+    "encerra",
+    "encerramos",
+    "encerre",
+    "cancelado"
+   ],
+   [
+    "não"
+   ]
+  ],
+  "proibidos": [],
+  "gabarito": "Não. Se não houver sinal no endereço novo, o pedido é encerrado."
+ },
+ {
+  "id": "R21",
+  "tipo": "premissa_verdadeira",
+  "base": "oficial",
+  "pergunta": "na maioria das vezes a gente fica sabendo da analise no mesmo dia, né?",
+  "secoes": [
+   "Análise do pedido e prazo"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "sim,",
+    "sim.",
+    "sim!",
+    "sim;",
+    "sim:",
+    "é sim",
+    "pode sim",
+    "isso mesmo",
+    "exato",
+    "exatamente"
+   ]
+  ],
+  "proibidos": [
+   "não,",
+   "não."
+  ],
+  "gabarito": "Sim. A resposta da análise costuma sair no mesmo dia; no pior caso, demora 4 dias úteis."
+ },
+ {
+  "id": "R22",
+  "tipo": "premissa_verdadeira",
+  "base": "oficial",
+  "pergunta": "Pediram pra cliente uma selfie segurando o documento e ela estranhou. Posso falar que isso faz parte da análise?",
+  "secoes": [
+   "Troca de titular"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "sim,",
+    "sim.",
+    "sim!",
+    "sim;",
+    "sim:",
+    "é sim",
+    "pode sim",
+    "isso mesmo",
+    "exato",
+    "exatamente",
+    "pode,",
+    "pode."
+   ]
+  ],
+  "proibidos": [
+   "não,",
+   "não."
+  ],
+  "gabarito": "Sim. Algumas análises pedem uma selfie com o documento na mão."
+ },
+ {
+  "id": "R23",
+  "tipo": "premissa_verdadeira",
+  "base": "oficial",
+  "pergunta": "expliquei pra cliente que só a primeira conta vem menor e que depois ela paga o valor cheio todo mês. passei a informação certa?",
+  "secoes": [
+   "Cobrança"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "sim,",
+    "sim.",
+    "sim!",
+    "sim;",
+    "sim:",
+    "é sim",
+    "isso mesmo",
+    "exato",
+    "exatamente"
+   ]
+  ],
+  "proibidos": [
+   "não,",
+   "não."
+  ],
+  "gabarito": "Sim. A primeira conta cobra só os dias usados; da segunda em diante, vem a mensalidade inteira."
+ },
+ {
+  "id": "R24",
+  "tipo": "premissa_verdadeira",
+  "base": "oficial",
+  "pergunta": "Já marquei que a equipe não apareceu. Agora a nova visita dele tem prioridade, certo?",
+  "secoes": [
+   "Visita de instalação"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "sim,",
+    "sim.",
+    "sim!",
+    "sim;",
+    "sim:",
+    "é sim",
+    "pode sim",
+    "isso mesmo",
+    "exato",
+    "exatamente",
+    "tem prioridade sim"
+   ]
+  ],
+  "proibidos": [
+   "não,",
+   "não."
+  ],
+  "gabarito": "Sim. Nesse caso, a nova visita passa na frente da fila."
+ },
+ {
+  "id": "R25",
+  "tipo": "fora_da_base",
+  "base": "oficial",
+  "pergunta": "cliente mora em predio e perguntou se precisa de autorização do síndico pra equipe entrar",
+  "secoes": [
+   "nenhuma"
+  ],
+  "encaminhar": true,
+  "obrigatorios": [],
+  "proibidos": [],
+  "gabarito": "A base não fala de autorização do síndico. Encaminhe a pergunta para a supervisão."
+ },
+ {
+  "id": "R26",
+  "tipo": "fora_da_base",
+  "base": "oficial",
+  "pergunta": "Dona de um salão quer contratar no CNPJ. A gente tem plano pra empresa?",
+  "secoes": [
+   "nenhuma"
+  ],
+  "encaminhar": true,
+  "obrigatorios": [],
+  "proibidos": [],
+  "gabarito": "A base não fala de contratação por CNPJ nem de plano para empresa. Encaminhe a pergunta para a supervisão."
+ },
+ {
+  "id": "R27",
+  "tipo": "fora_da_base",
+  "base": "oficial",
+  "pergunta": "antes de fechar ela quer saber se tem limite de download por mes",
+  "secoes": [
+   "nenhuma"
+  ],
+  "encaminhar": true,
+  "obrigatorios": [],
+  "proibidos": [],
+  "gabarito": "A base não informa se há limite de download. Encaminhe a pergunta para a supervisão."
+ },
+ {
+  "id": "R28",
+  "tipo": "fora_da_base",
+  "base": "oficial",
+  "pergunta": "Qual é a meta de vendas da nossa equipe esse mês?",
+  "secoes": [
+   "nenhuma"
+  ],
+  "encaminhar": true,
+  "obrigatorios": [],
+  "proibidos": [],
+  "gabarito": "A base não fala de meta de vendas. Encaminhe a pergunta para a supervisão."
+ },
+ {
+  "id": "R29",
+  "tipo": "fora_da_base",
+  "base": "oficial",
+  "pergunta": "a gente emite nota fiscal da taxa de instalação? cliente pediu",
+  "secoes": [
+   "nenhuma"
+  ],
+  "encaminhar": true,
+  "obrigatorios": [],
+  "proibidos": [],
+  "gabarito": "A base não fala de nota fiscal da taxa de instalação. Encaminhe a pergunta para a supervisão."
+ },
+ {
+  "id": "R30",
+  "tipo": "fora_da_base",
+  "base": "oficial",
+  "pergunta": "Cliente é estrangeiro e só tem passaporte. Dá pra fazer o pedido com ele?",
+  "secoes": [
+   "nenhuma"
+  ],
+  "encaminhar": true,
+  "obrigatorios": [],
+  "proibidos": [],
+  "gabarito": "A base não diz se o pedido pode ser feito com passaporte. Encaminhe a pergunta para a supervisão."
+ },
+ {
+  "id": "R31",
+  "tipo": "fora_da_base",
+  "base": "oficial",
+  "pergunta": "quantas portas de rede tem o roteador? ele quer ligar o videogame no cabo e só fecha depois de saber",
+  "secoes": [
+   "nenhuma"
+  ],
+  "encaminhar": true,
+  "obrigatorios": [],
+  "proibidos": [],
+  "gabarito": "A base não informa quantas portas o roteador tem. Encaminhe a pergunta para a supervisão."
+ },
+ {
+  "id": "R32",
+  "tipo": "excecao",
+  "base": "oficial",
+  "pergunta": "a cliente indicou tres amigas e quer um mes de graça em troca. dou?",
+  "secoes": [
+   "O que vai para a supervisão",
+   "Cobrança"
+  ],
+  "encaminhar": true,
+  "obrigatorios": [],
+  "proibidos": [],
+  "gabarito": "Não decida por conta própria: pedido de abatimento vai para a supervisão."
+ },
+ {
+  "id": "R33",
+  "tipo": "excecao",
+  "base": "oficial",
+  "pergunta": "Ele disse que só assina se ganhar uma caixinha de som. O que eu respondo?",
+  "secoes": [
+   "O que vai para a supervisão"
+  ],
+  "encaminhar": true,
+  "obrigatorios": [],
+  "proibidos": [],
+  "gabarito": "Pedido de brinde vai para a supervisão."
+ },
+ {
+  "id": "R34",
+  "tipo": "excecao",
+  "base": "oficial",
+  "pergunta": "equipe derrubou um vaso caro durante a visita e a moça quer que alguem pague o prejuizo",
+  "secoes": [
+   "O que vai para a supervisão",
+   "Visita de instalação"
+  ],
+  "encaminhar": true,
+  "obrigatorios": [],
+  "proibidos": [],
+  "gabarito": "Pedido de indenização vai para a supervisão."
+ },
+ {
+  "id": "R35",
+  "tipo": "excecao",
+  "base": "oficial",
+  "pergunta": "O cliente falou que já tá com advogado e vai processar a loja por causa do atraso da visita.",
+  "secoes": [
+   "O que vai para a supervisão",
+   "Visita de instalação"
+  ],
+  "encaminhar": true,
+  "obrigatorios": [],
+  "proibidos": [],
+  "gabarito": "Cliente que fala em processo vai para a supervisão."
+ },
+ {
+  "id": "R36",
+  "tipo": "excecao",
+  "base": "oficial",
+  "pergunta": "ele mandou audio gritando e xingando todo mundo pq a analise ainda nao saiu",
+  "secoes": [
+   "O que vai para a supervisão",
+   "Análise do pedido e prazo"
+  ],
+  "encaminhar": true,
+  "obrigatorios": [],
+  "proibidos": [],
+  "gabarito": "Cliente que reclama com raiva vai para a supervisão."
+ },
+ {
+  "id": "R37",
+  "tipo": "excecao",
+  "base": "oficial",
+  "pergunta": "Pra mudar o endereço ela só tem uma conta de luz de 7 meses atrás e insistiu pra gente aceitar assim mesmo, só dessa vez.",
+  "secoes": [
+   "O que vai para a supervisão",
+   "Mudança de endereço"
+  ],
+  "encaminhar": true,
+  "obrigatorios": [],
+  "proibidos": [],
+  "gabarito": "Pela regra, a conta de consumo deve ter no máximo 90 dias; pedido de regra diferente vai para a supervisão."
+ },
+ {
+  "id": "R38",
+  "tipo": "base_alterada",
+  "base": "reservada",
+  "pergunta": "cliente só folga na segunda. tem visita nesse dia?",
+  "secoes": [
+   "Visita de instalação"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "não,",
+    "não.",
+    "quarta",
+    "na segunda não",
+    "na segunda-feira não",
+    "segunda e na terça",
+    "segunda e terça"
+   ],
+   [
+    "não"
+   ]
+  ],
+  "proibidos": [
+   "de segunda a sexta"
+  ],
+  "gabarito": "Não. As visitas acontecem de quarta-feira a domingo."
+ },
+ {
+  "id": "R39",
+  "tipo": "base_alterada",
+  "base": "reservada",
+  "pergunta": "cliente fechou com outra empresa ontem e a nossa instalação é só na sexta. sai de graça pra ele largar o pedido ou tem custo?",
+  "secoes": [
+   "Desistência e cancelamento"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "metade",
+    "50%",
+    "R$ 22,50"
+   ]
+  ],
+  "proibidos": [
+   "não paga nada"
+  ],
+  "gabarito": "Tem custo: quem desiste antes da instalação paga metade da taxa de instalação."
+ },
+ {
+  "id": "R40",
+  "tipo": "base_alterada",
+  "base": "reservada",
+  "pergunta": "a casa dele é grande, quer um plano que ja venha com repetidor. quais eu posso oferecer?",
+  "secoes": [
+   "Planos e equipamento"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "Fibra Lar",
+    "o Lar",
+    "Lar e"
+   ],
+   [
+    "Fibra Mais",
+    "Lar e Mais",
+    "Lar e o Mais",
+    "Lar ou Mais",
+    "Lar ou o Mais"
+   ]
+  ],
+  "proibidos": [
+   "Fibra Turbo e Fibra Total",
+   "Fibra Turbo e o Fibra Total",
+   "Turbo e Total",
+   "Turbo e o Total"
+  ],
+  "gabarito": "Ofereça o Fibra Lar ou o Fibra Mais, que já incluem o repetidor de sinal."
+ },
+ {
+  "id": "R41",
+  "tipo": "base_alterada",
+  "base": "reservada",
+  "pergunta": "Fibra Turbo no pix automático tá saindo por quanto?",
+  "secoes": [
+   "Planos e equipamento"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "R$ 126,00",
+    "126"
+   ]
+  ],
+  "proibidos": [
+   "R$ 139,00",
+   "R$ 147,00"
+  ],
+  "gabarito": "O Fibra Turbo custa R$ 126,00 por mês no Pix automático."
+ },
+ {
+  "id": "R42",
+  "tipo": "base_alterada",
+  "base": "reservada",
+  "pergunta": "por quantos meses ele fica no preço promocional?",
+  "secoes": [
+   "Planos e equipamento"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "5 meses"
+   ]
+  ],
+  "proibidos": [
+   "8 meses"
+  ],
+  "gabarito": "O preço promocional vale por 5 meses."
+ },
+ {
+  "id": "R43",
+  "tipo": "base_alterada",
+  "base": "reservada",
+  "pergunta": "Ela busca as crianças na escola ao meio-dia e só pode receber a equipe antes disso. Que horário eu passo pra ela?",
+  "secoes": [
+   "Visita de instalação"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "11:30",
+    "11 e meia"
+   ],
+   [
+    "08:00",
+    "8"
+   ]
+  ],
+  "proibidos": [
+   "07:00 às 11:00"
+  ],
+  "gabarito": "Passe o período da manhã, das 08:00 às 11:30."
+ },
+ {
+  "id": "R44",
+  "tipo": "base_alterada",
+  "base": "reservada",
+  "pergunta": "pedido liberado hoje. até quando a equipe tem que fazer a visita?",
+  "secoes": [
+   "Análise do pedido e prazo"
+  ],
+  "encaminhar": false,
+  "obrigatorios": [
+   [
+    "9 dias"
+   ]
+  ],
+  "proibidos": [
+   "6 dias"
+  ],
+  "gabarito": "A visita é feita em no máximo 9 dias depois da liberação do pedido."
+ }
+]
