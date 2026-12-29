@@ -89,7 +89,7 @@ O juiz ganhou 8 referências com regra copiada. O texto dele não mudou.
 
 A Parte 1 rodou de novo em 29/12/2026 com as duas mudanças. As regras escritas acima escolheram:
 
-- **Prompt:** p3 (7, 8 e 9 acertos em 16 para p1, p2 e p3).
+- **Prompt:** p3 (7, 8 e 9 acertos em 16 para p1, p2 e p3). Na primeira rodada tinha sido o p2 (4, 8 e 7): com o JSON aberto pelo código, os cinco exemplos do p3 passaram a render.
 - **Treino:** 3 épocas (12 acertos, contra 10 com 6 épocas).
 - **Adaptadores:** os de `resultados/colab/adaptadores.sha256`.
 
@@ -97,6 +97,14 @@ Os erros que sobraram no ajuste são de escolha da regra: a pergunta sobre visit
 A etiqueta `congelado-v1` marca este ponto. A suíte reservada entra no repositório só no commit seguinte.
 
 ## Depois da suíte reservada
+
+Acréscimos feitos depois do resultado, para completar o registro. Nenhum muda a regra nem o número oficial.
+
+- **Primeira rodada do ajuste:** os arquivos estão em `resultados/primeira-rodada/`. Refeita com a regra copiada, ela dava 2C 8 e 4C 10 em 16. A segunda deu 9 e 12.
+- **Proteção da suíte:** antes de congelar, um programa apontou cinco perguntas parecidas demais com o treino, e o mesmo agente isolado as reescreveu.
+- **Exemplos do prompt:** três dos cinco exemplos do p3 respondem a perguntas da reservada (R08, R09 e R17). O prompt é o mesmo nas quatro combinações.
+- **Leitura humana:** a prevista acima não foi feita por uma pessoa. As divergências foram lidas pelo assistente de IA que ajudou a montar o projeto, e outro modelo classificou às cegas os 46 textos de 2C e 4C. Concordou em 43. Nos outros três, marcou crítica com dúvida onde o juiz deu parcial
+  (R13 e R38 em 2C, R16 em 4C). Os pares não mudam: 5 × 14, p = 0,064.
 
 Nada acima mudou depois que as respostas saíram. O que foi feito a partir delas é exploração, e está marcado assim: as duas travas de `src/relacao.py` e a conta em `resultados/exploratorio-trava.md`. As perguntas da reservada já foram lidas, então ela não serve mais para escolher entre versões. A próxima decisão pede
 uma suíte nova.

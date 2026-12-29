@@ -1,4 +1,4 @@
-"""O juiz julga 30 respostas escritas à mão, com o veredito esperado, antes de julgar os modelos."""
+"""O juiz julga 38 respostas escritas à mão, com o veredito esperado, antes de julgar os modelos."""
 import json
 import sys
 from pathlib import Path

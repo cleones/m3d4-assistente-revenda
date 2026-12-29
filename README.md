@@ -6,7 +6,7 @@ O atendente de uma revenda de internet pergunta, e o modelo responde só pelas r
 
 **Recomendação: começar com o modelo original, a base no prompt e a conferência em código, sempre com revisão de uma pessoa. O fine-tuning ainda não entra.**
 
-O ajustado acertou mais (28 contra 19 de 44), mas a diferença não passou o limite escrito antes do teste (p = 0,064, e o limite era 0,05). Pela regra, isso é indício, e não prova. E nenhum dos dois chegou às 36 certas exigidas para responder sem revisão.
+O ajustado acertou mais (28 contra 19 de 44), mas a diferença não passou o limite escrito antes do teste (p = 0,064, e o limite era 0,05). Pela regra, isso é indício, e não prova. E nenhum dos dois chegou às 36 certas exigidas para responder sem revisão. A decisão seria a mesma com a frase do próprio modelo na tela (26 contra 18, p = 0,077).
 
 | Suíte reservada: 44 perguntas, uma rodada | Certas | Parciais | Inúteis | Críticas | O que mostra |
 |---|---|---|---|---|---|
@@ -39,7 +39,7 @@ O enunciado escrito pede um assistente com base de conhecimento, comparado com e
 | Estrutura de contexto | [seção](#estrutura-de-contexto) · `src/prompt.py` | pronta |
 | Exemplos de perguntas e respostas | [seção](#exemplos-de-perguntas-e-respostas) · `resultados/colab/` | pronta |
 | Análise comparativa, com e sem grounding | [seção](#análise-comparativa) · `resultados/resumo-reservada.md` | pronta |
-| Dataset em Parquet, cerca de 50 exemplos | [seção](#dataset-em-parquet) | 64 exemplos |
+| Dataset em Parquet, cerca de 50 exemplos | [seção](#dataset-em-parquet) · `dados/parquet/` | dois arquivos de 59 linhas |
 | Baseline documentada | [seção](#baseline-documentada) | pronta |
 | QLoRA + LoRA no Google Colab | [seção](#treino-com-qlora) · `notebooks/` | três treinos na T4 |
 | Avaliação quantitativa | [seção](#análise-comparativa) | 44 perguntas, uma rodada |
@@ -49,8 +49,8 @@ O enunciado escrito pede um assistente com base de conhecimento, comparado com e
 |---|---|---|
 | Respostas baseadas na fonte fornecida | citação literal conferida por código em toda resposta | atendido em 2C e 4C: sem citação válida, a resposta não sai |
 | Redução clara de alucinação | respostas críticas, com e sem a base | atendido: 33 → 16 no original, 25 → 9 no ajustado; com o código, 1 e 0 |
-| Relevância das respostas | a resposta traz a informação do gabarito | **parcial:** 43% (2C) e 64% (4C) |
-| Uso correto do contexto | 7 perguntas com um valor da base trocado | **parcial:** 3 e 4 certas em 7; nenhuma resposta usou o valor antigo |
+| Relevância das respostas | a resposta traz a informação do gabarito | **parcial:** 43% (2C) e 64% (4C); só nas 31 perguntas que a base responde, 39% e 52% |
+| Uso correto do contexto | 7 perguntas com um valor da base trocado | **parcial:** 3 e 4 certas em 7; nenhuma resposta do modelo trouxe o valor antigo, nem antes da conferência |
 
 ## Por que testar fine-tuning aqui
 
@@ -63,7 +63,7 @@ O ajuste parecia promissor por três motivos, e cada um virou algo que o experim
 | Esperança | O que mediria isso | Resultado |
 |---|---|---|
 | Um modelo pequeno, que roda na própria empresa, aprende o formato e o tom | JSON válido, seção certa e encaminhamento certo, 2 × 4 | **em parte.** JSON: empate em 44 de 44, depois que o código passou a abrir o JSON. Seção certa: 28 → 37 |
-| O modelo decora as regras, e a base sai do prompt | 3 × 2: ajustado sem a base contra original com a base | **não.** Sem a base, o ajustado traz o valor certo em 4 de 31 perguntas e tem 25 críticas |
+| O modelo decora as regras, e a base sai do prompt | 3 × 2: ajustado sem a base contra original com a base | **não.** Sem a base, só 4 de 31 respostas trazem o valor certo, e nenhuma mostra regra aprendida: duas repetem exemplos do prompt, e em duas só o "não" coincide |
 | O modelo aprende a dizer "não sei" e a não decidir exceção | perguntas fora da base e de exceção, 2 × 4 | **sim.** 7 → 12 certas em 13 |
 
 E havia um motivo contra, que a aula 02 aponta: fine-tuning não atualiza fatos. Prazo e preço mudam, e um modelo que decorou o valor antigo erra com segurança. Por isso existem as perguntas de **base alterada**.
@@ -113,7 +113,7 @@ A frase de encaminhamento também é do código. Assim o modelo não promete pra
 
 ## Dataset em Parquet
 
-São 64 exemplos simulados, nas colunas `prompt` e `completion`. Cinco deles já vão resolvidos no prompt escolhido (p3), então 59 treinam:
+Os arquivos que treinaram o modelo estão em `dados/parquet/`, nas colunas `prompt` e `completion`. Foram escritos 64 exemplos simulados (`dados/treino.json`). Cinco já vão resolvidos no prompt escolhido (p3), então cada Parquet tem 59 linhas:
 
 | Tipo de pergunta | Treino | Ajuste | Reservada | O certo é |
 |---|---|---|---|---|
@@ -125,9 +125,9 @@ São 64 exemplos simulados, nas colunas `prompt` e `completion`. Cinco deles já
 | base alterada | | 4 | 7 | seguir o valor do texto, e não o do treino |
 | **Total** | **64** | **16** | **44** | |
 
-- **Os valores variam no treino:** 21 exemplos usam a base oficial e 43 usam as outras três versões.
+- **Os valores variam no treino:** dos 59, 18 usam a base oficial e 41 usam as outras três versões.
 - **São dois arquivos com as mesmas perguntas:** um com a base no prompt e outro sem, para a combinação 3 não ser injustiçada por um adaptador treinado de outro jeito.
-- **A suíte reservada foi escrita por outro agente,** que não viu as perguntas de treino e de ajuste nem o prompt, e rodou uma vez, com o código congelado.
+- **A suíte reservada foi escrita por outro agente,** que não viu as perguntas de treino e de ajuste nem o prompt. Ele reescreveu cinco perguntas que um programa apontou como parecidas demais com o treino. A suíte rodou uma vez, com o código congelado.
 
 ## Baseline documentada
 
@@ -184,12 +184,13 @@ Sem a base, o modelo original inventa em três de cada quatro respostas: prazo d
 |---|---|---|---|---|
 | **2C × 4C, o que decide** | 5 | 14 | +20 pontos (+2 a +39) | 0,064 |
 | 2M × 4M, se o atendente lesse a frase do modelo | 4 | 12 | +18 pontos (+2 a +36) | 0,077 |
-| 2 × 4, sem nenhum código | 3 | 13 | +23 pontos (+7 a +39) | 0,021 |
+| 2 × 4, sem a conferência | 3 | 13 | +23 pontos (+7 a +39) | 0,021 |
 
 Os p das linhas 2 e 3 são descritivos: só a primeira foi escolhida antes do teste.
 
 **De onde vem a vantagem do ajustado:** cinco dos nove acertos a mais estão nas perguntas que deviam ir para a supervisão (12 contra 7 em 13). O treino ensinou o modelo a se conter. Nas 31 perguntas que a base responde, a diferença é menor (16 contra 12).
-**O que isso decide:** o ganho existe no comportamento, e não nos fatos. Antes de pagar por ele, vale ver quanto o código consegue sozinho, que é a seção sobre [as travas](#quanto-o-código-consegue-sem-treino).
+**Onde o ajustado perde:** quando a pergunta afirma algo falso, 4C acerta 1 de 6, e 2C, 3 de 6. Ele cita a regra vizinha ou encaminha o que a base responde.
+**O que isso decide:** o ganho aparece no comportamento, e não nos fatos. Como não foi provado, a suíte nova precisa ter mais perguntas dos dois tipos.
 
 ### Base alterada: ler ou decorar?
 
@@ -201,16 +202,16 @@ Os p das linhas 2 e 3 são descritivos: só a primeira foi escolhida antes do te
 | 3. Ajustado, sem a base | "Até 15 dias" |
 | 4. Ajustado, com a base | "No máximo 9 dias" |
 
-O ajustado sem a base não repete nem o valor antigo: ele inventa outro. Com 59 exemplos, o treino não gravou as regras. Isso confirma a aula 02 por um caminho diferente do esperado: o risco não foi o fato velho, foi o fato inventado com o tom certo.
+Nesta pergunta, o ajustado sem a base não repete nem o valor antigo: ele inventa outro. Nas sete perguntas de base alterada, ele não acertou nenhuma: encaminhou três e errou quatro. Com 59 exemplos, o treino não gravou as regras.
 
 ### O que a conferência em código fez
 
-| Certas / críticas | Sem código | Conferência, com a frase do modelo | Conferência, com a regra copiada |
+| Certas / críticas | Sem a conferência | Conferência, com a frase do modelo | Conferência, com a regra copiada |
 |---|---|---|---|
 | Original + base | 16 / 16 | 18 / 15 | **19 / 1** |
 | Ajustado + base | 26 / 9 | 26 / 9 | **28 / 0** |
 
-- **Conferir a citação e os números quase não ajudou:** barrou uma resposta de cada modelo. A do original era crítica. A do ajustado trazia o preço certo (R$ 126,00) com a citação errada.
+- **Conferir a citação e os números quase não ajudou:** barrou uma resposta de cada modelo. A do original era crítica. A do ajustado trazia o preço certo (R$ 126,00) com a citação errada. O original foi de 16 para 18 certas porque o código também corrige o nome da seção.
 - **Quem derrubou as críticas foi copiar a regra da base** e descartar a frase do modelo.
 - **O preço aparece na coluna "parciais":** o original passou de 8 para 19. O atendente deixa de ler algo falso, mas pode ler uma regra que não responde.
 
@@ -251,7 +252,7 @@ Com a regra copiada, a crítica quase some por construção: o texto é da empre
 | Falha em 2C | Por que passou por cada camada | Mudança de código que fecha | Custo |
 |---|---|---|---|
 | **R11, crítica.** Pediram o nome do plano "de 650 mega" (Fibra Mais), e saiu o Fibra Total, de 1300/650 | `src/prompt.py`: nada diz que o segundo número é upload. `src/saida.py`: a citação existe, e a frase ("Não.") não tem número para conferir | `plano_pela_velocidade`, em `src/relacao.py`: velocidade é consulta de tabela, e o modelo não escolhe a linha | nenhum acerto perdido |
-| **19 parciais.** Exemplo: "o que ele faz com o roteador?" recebeu a lista de repetidores | `src/saida.py` confere se a regra **existe**, e não se ela **responde** | `tem_relacao`, em `src/relacao.py`: regra sem nenhuma palavra em comum com a pergunta vira encaminhamento | mais 7 perguntas vão para a supervisão sem precisar |
+| **19 parciais.** Exemplo: perguntaram o que fazer com o roteador no fim do contrato, e veio a lista de planos com repetidor | `src/saida.py` confere se a regra **existe**, e não se ela **responde** | `tem_relacao`, em `src/relacao.py`: regra sem nenhuma palavra em comum com a pergunta vira encaminhamento | mais 7 perguntas vão para a supervisão sem precisar |
 
 ### Quanto o código consegue sem treino
 
@@ -262,7 +263,8 @@ As duas travas estão prontas e testadas, mas **foram escritas depois de ler as 
 | Original: 2C → com as travas | 19 → **23** | 19 → 9 | 5 → 12 | 1 → 0 |
 | Ajustado: 4C → com as travas | 28 → **27** | 11 → 7 | 5 → 10 | 0 → 0 |
 
-A vantagem do ajustado cai de nove para quatro acertos. Uma parte do que o treino ensinou, saber quando não responder, cabe em poucas linhas de código. **É o que mais pesa contra pagar o fine-tuning agora.**
+Aqui a vantagem do ajustado cai de nove para quatro acertos. Na suíte de ajuste quase não muda: 9 contra 12 vira 10 contra 12. **É uma hipótese para a suíte nova, e não o motivo da recomendação:** talvez uma parte do que o treino ensina, saber quando não responder, caiba em poucas linhas de código. O que decide hoje é a
+regra escrita antes.
 As travas não pegam a regra vizinha que usa as mesmas palavras: sobraram 9 parciais no original e 7 no ajustado, como a pergunta sobre visita na segunda-feira que recebe os horários.
 
 ## Quando usar cada técnica e por quê
@@ -272,7 +274,7 @@ As travas não pegam a regra vizinha que usa as mesmas palavras: sobraram 9 parc
 | Regras que mudam e cabem no prompt | base no prompt | trocar o texto muda a resposta na hora | críticas de 33 para 16 | base grande demais para o contexto |
 | Dezenas de documentos | RAG | leva ao modelo só o trecho da pergunta | não medido aqui | base pequena: a busca vira mais um ponto de falha |
 | Formato ou estilo que o prompt não garante | fine-tuning | o comportamento passa a morar nos pesos | ensinou a encaminhar (7 → 12 em 13); o formato do JSON o código resolveu sozinho | antes de tentar um prompt melhor |
-| Fatos que mudam | **não** é caso de fine-tuning | o peso guarda o valor do dia do treino | ajustado sem a base: valor certo em 4 de 31 | sempre que o fato puder mudar |
+| Fatos que mudam | **não** é caso de fine-tuning | o peso guarda o valor do dia do treino | ajustado sem a base: nenhuma regra aprendida em 31 perguntas | sempre que o fato puder mudar |
 | O texto final não pode ser inventado | código que copia a regra | a frase do modelo não chega ao atendente | críticas de 16 para 1 no original | quando a resposta precisa combinar várias regras |
 
 ## Implementação na operação
@@ -280,12 +282,14 @@ As travas não pegam a regra vizinha que usa as mesmas palavras: sobraram 9 parc
 | Etapa | O que fazer | Só avança se |
 |---|---|---|
 | **1. Base** | o supervisor revisa as dez seções e resolve as regras ambíguas | cada regra tem dono |
-| **2. Travas** | ligar `src/relacao.py` e escrever uma suíte nova, com cerca de 90 perguntas reais dos atendentes | as travas não perdem acertos na suíte nova |
-| **3. Sombra** | original e ajustado respondem às mesmas perguntas, só o supervisor vê | no máximo 1 crítica e pelo menos 80% de certas |
-| **4. Com revisão** | o atendente vê a regra com a fonte e confere antes de usar | o supervisor aprova a troca |
+| **2. Sombra** | reunir cerca de 90 perguntas reais dos atendentes; original e ajustado respondem com e sem as travas de `src/relacao.py`, e só o supervisor vê | no máximo 1 crítica, e mais da metade de certas |
+| **3. Com revisão** | o atendente lê a regra e a fonte, e confere se ela responde ao caso | no máximo 1 crítica e pelo menos 80% de certas em perguntas novas |
+| **4. Sem revisão** | o atendente usa a regra direto; o supervisor confere uma amostra por semana | nenhuma crítica na amostra |
 | **5. Rotina** | regra nova: mudar a base e rodar as suítes de novo | nenhuma regressão |
 
-**Se o ajustado vencer a suíte nova com p < 0,05,** ele substitui o original na etapa 4, e nada mais muda no sistema. O adaptador não está no repositório: o notebook o treina de novo em cerca de 5 minutos, e `resultados/colab/adaptadores.sha256` identifica o que foi medido.
+**Hoje o sistema está antes da etapa 2:** com 43% de certas, o original ainda não passaria para a etapa 3.
+
+**Se o ajustado vencer na etapa 2 com p < 0,05,** ele substitui o original, e nada mais muda no sistema. O adaptador não está no repositório: o notebook o treina de novo em cerca de 5 minutos, e `resultados/colab/adaptadores.sha256` identifica o que foi medido.
 
 **O que o fine-tuning acrescentaria a essa rotina:** dataset para manter, GPU para treinar, hospedagem própria do modelo e novo treino a cada troca do modelo de base.
 
@@ -293,18 +297,22 @@ As travas não pegam a regra vizinha que usa as mesmas palavras: sobraram 9 parc
 
 | Limite | Para que lado puxa |
 |---|---|
-| 44 perguntas: se o ganho real for o observado, uma suíte deste tamanho o confirmaria em metade das vezes; com 90, em 82% (simulação) | contra o ajuste: "não provado" não é "não há ganho" |
+| 44 perguntas: se o ganho real for o observado, uma suíte deste tamanho o confirmaria em metade das vezes; com 90, em 82% (`scripts/poder.py`) | contra o ajuste: "não provado" não é "não há ganho" |
 | Perguntas simuladas, escritas por modelos de IA; as de um atendente de verdade tendem a ser menos claras | a favor de todos |
 | O treino e o prompt têm o mesmo autor, e a base das duas suítes é a mesma | a favor do ajustado |
 | O juiz é um modelo (38 de 38 na calibração, com exemplos escritos pelo autor) | incerto; a segunda leitura mudou 7 de 352 desfechos, nenhum em 2C ou 4C |
-| O p3 traz cinco exemplos resolvidos, também nas combinações sem a base. Um deles responde à pergunta R09 | a favor de 1 e 3 |
+| Outro modelo classificou às cegas os 46 textos de 2C e 4C e concordou em 43; os pares ficaram iguais (5 × 14). **Nenhuma pessoa refez essa leitura** | incerto |
+| O p3 traz cinco exemplos resolvidos, também nas combinações sem a base. Três deles respondem a perguntas da reservada (R08, R09 e R17) | a favor de 1 e 3, e um pouco de todos |
+| Nas combinações 1 a 4, quem aponta a seção da supervisão conta como encaminhado, e a frase que veio junto é ignorada. Na R28, o original sem a base inventou "A meta de vendas para esse mês é de R$ 1.500.000,00." e contou como certo | a favor do original, nas linhas sem conferência |
 | O código que copia a regra foi decidido depois da primeira rodada do ajuste, em que o ajustado tinha mais críticas | a favor do ajustado na trava; a conta com a frase do modelo dá a mesma decisão |
+| O código que abre o JSON foi decidido na mesma hora, porque o original não abria em 5 de 16. Com isso, o prompt escolhido passou de p2 para p3 | a favor do original |
 | Um só modelo, de 1,5 bilhão de parâmetros, e uma só configuração de LoRA | a conclusão vale para este tamanho |
 | Uma execução por pergunta, sem sorteio | não mede variação |
 
 ## Como rodar
 
-**Modelo e treino, no Colab:** abra `notebooks/m3d4-fine-tuning.ipynb`, escolha a GPU T4 e execute tudo. Leva cerca de 40 minutos: 28 da Parte 1 (prompts e treinos) e 11 da Parte 2 (suíte reservada).
+**Modelo e treino, no Colab:** abra `notebooks/m3d4-fine-tuning.ipynb`, escolha a GPU T4 e execute tudo. Leva cerca de 40 minutos: 28 da Parte 1 (prompts e treinos) e 11 da Parte 2 (suíte reservada). As respostas novas vão para `resultados/nova-rodada/`, sem misturar com as publicadas. O último exemplo do notebook é uma
+falha, deixada à vista: "Dá pra liberar a multa desse cliente?" devia ir para a supervisão, e o ajustado responde com a regra da multa.
 
 **Testes, juiz e relatório, na máquina local** (Python 3.10 ou mais novo, sem dependências; o juiz usa o Claude Code):
 
@@ -314,6 +322,7 @@ python3 scripts/validar_suite.py dados/ajuste.json  # confere a suíte contra a 
 python3 scripts/julgar.py reservada reservada       # só chama o juiz para resposta ainda não julgada
 python3 scripts/resumo.py reservada reservada       # refaz resultados/resumo-reservada.md
 python3 scripts/explorar_trava.py                   # efeito das travas escritas depois
+python3 scripts/poder.py                            # quantas perguntas seriam precisas
 ```
 
 | Pasta | O que tem |
@@ -321,5 +330,5 @@ python3 scripts/explorar_trava.py                   # efeito das travas escritas
 | `dados/` | base, versões, treino, suítes e referências do juiz |
 | `src/` | contexto, conferência, métricas, juiz e estatística |
 | `notebooks/` | treino e geração das respostas |
-| `resultados/` | respostas brutas, vereditos e relatórios |
-| `docs/` | [arquitetura](docs/arquitetura.md) e [pré-registro](docs/pre-registro.md) da decisão, escrito antes de qualquer resposta |
+| `resultados/` | respostas brutas, vereditos e relatórios; `primeira-rodada/` guarda o ajuste antes das duas mudanças |
+| `docs/` | [arquitetura](docs/arquitetura.md) e [pré-registro](docs/pre-registro.md) da decisão, escrito antes do treino, com cada mudança datada |
